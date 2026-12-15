@@ -6,6 +6,7 @@
  */
 
 const path = require('path');
+const crypto = require('crypto');
 const multer = require('multer');
 const fs = require('fs');
 const db = require('../database/db');
@@ -16,16 +17,20 @@ fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 const ALLOWED_EXTENSIONS = new Set(['.pdf', '.doc', '.docx', '.xls', '.xlsx', '.ppt', '.pptx', '.odt', '.ods', '.odp', '.zip']);
 
 /**
+ * Генерация уникального имени файла (UUID).
+ */
+function generateFilename(originalname) {
+  const ext = path.extname(originalname).toLowerCase();
+  return crypto.randomUUID() + ext;
+}
+
+/**
  * Конфигурация multer для загрузки файлов.
  */
 const storage = multer.diskStorage({
   destination: (req, file, cb) => cb(null, UPLOAD_DIR),
   filename: (req, file, cb) => {
-    const ext = path.extname(file.originalname).toLowerCase();
-    const baseName = path.basename(file.originalname, path.extname(file.originalname))
-      .replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 100) || 'document';
-    const safeName = `${Date.now()}_${baseName}${ext}`;
-    cb(null, safeName);
+    cb(null, generateFilename(file.originalname));
   },
 });
 

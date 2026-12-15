@@ -253,4 +253,108 @@ if (legacyCategory) {
   if (legacyRows.length) migrateLegacy(legacyRows);
 }
 
+// ============================================================
+// Миграция: переименование файлов на диск в UUID
+// ============================================================
+
+const fs = require('fs');
+const crypto = require('crypto');
+
+const UPLOAD_DIR = path.join(__dirname, '..', 'public', 'uploads');
+
+/**
+ * Проверка: является ли имя файла UUID-формата.
+ */
+function isUuidFilename(name) {
+  const ext = path.extname(name).toLowerCase();
+  const base = path.basename(name, ext);
+  return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(base);
+}
+
+/**
+ * Генерация нового UUID-имени для файла.
+ */
+function uuidName(originalname) {
+  const ext = path.extname(originalname).toLowerCase();
+  return crypto.randomUUID() + ext;
+}
+
+try {
+  const files = fs.readdirSync(UPLOAD_DIR);
+  const nonUuidFiles = files.filter(f => !isUuidFilename(f));
+
+  if (nonUuidFiles.length) {
+    console.log(`Миграция: переименование ${nonUuidFiles.length} файлов в UUID...`);
+
+    const updateDoc = db.prepare(
+      'UPDATE program_documents SET url = ? WHERE url = ?'
+    );
+    const updateOpop = db.prepare(
+      "UPDATE programs SET link_opop = ? WHERE id = ?"
+    );
+
+    // Собираем все программы с link_opop для обновления
+    const opopPrograms = db.prepare(
+      "SELECT id, link_opop FROM programs WHERE link_opop IS NOT NULL AND link_opop NOT IN ('', '[]')"
+    ).all();
+    const opopUpdates = new Map(); // oldUrl -> { id, files }
+
+    opopPrograms.forEach(prog => {
+      let files;
+      try { files = JSON.parse(prog.link_opop); } catch (e) { return; }
+      if (!Array.isArray(files)) return;
+      files.forEach(f => {
+        if (f && f.url) {
+          const oldUrl = f.url;
+          if (!opopUpdates.has(oldUrl)) {
+            opopUpdates.set(oldUrl, { id: prog.id, files: [] });
+          }
+          opopUpdates.get(oldUrl).files.push(f);
+        }
+      });
+    });
+
+    const updateOpopStmt = db.transaction((updates) => {
+      updates.forEach(({ id, files }) => {
+        const json = JSON.stringify(files);
+        updateOpop.run(json, id);
+      });
+    });
+
+    let renamed = 0;
+    nonUuidFiles.forEach(oldName => {
+      const oldPath = path.join(UPLOAD_DIR, oldName);
+      if (!fs.statSync(oldPath).isFile()) return;
+
+      const newName = uuidName(oldName);
+      const newPath = path.join(UPLOAD_DIR, newName);
+
+      try {
+        fs.renameSync(oldPath, newPath);
+        renamed++;
+
+        // Обновляем URL в program_documents
+        const oldUrl = '/uploads/' + oldName;
+        updateDoc.run('/uploads/' + newName, oldUrl);
+
+        // Обновляем URL в link_opop
+        if (opopUpdates.has(oldUrl)) {
+          opopUpdates.get(oldUrl).files.forEach(f => { f.url = '/uploads/' + newName; });
+        }
+      } catch (e) {
+        console.error(`Ошибка переименования ${oldName}:`, e.message);
+      }
+    });
+
+    // Применяем обновления link_opop
+    if (opopUpdates.size) {
+      updateOpopStmt([...opopUpdates.values()]);
+    }
+
+    console.log(`Переименовано: ${renamed} файлов`);
+  }
+} catch (e) {
+  console.error('Миграция UUID (пропуск — нет директории или ошибка):', e.message);
+}
+
 module.exports = db;
