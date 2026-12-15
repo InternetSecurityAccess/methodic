@@ -11,10 +11,9 @@ const { buildWhere, buildJoinWhere, collectAllOptions, safeParse } = require('..
 /**
  * Подготовить данные для рендера главной страницы.
  * @param {import('express').Request} req
- * @param {boolean} showDocs
  * @returns {Record<string, unknown>}
  */
-function prepareIndexData(req, showDocs) {
+function prepareIndexData(req) {
   const query = {};
   for (const f of FILTERABLE) {
     const v = req.query[f];
@@ -80,27 +79,25 @@ function prepareIndexData(req, showDocs) {
       opopBtn = { class: 'file-btn empty', row: row.code + ' — ' + row.name, prefix: '', files: [], count: 0 };
     }
 
-    // Документы кнопка (только для showDocs)
+    // Документы кнопка
     let docsBtn = null;
-    if (showDocs) {
-      try {
-        const count = documentCounts.get(row.id) || 0;
-        if (count) {
-          docsBtn = {
-            class: 'file-btn',
-            row: row.code + ' — ' + row.name,
-            count,
-          };
-        } else {
-          docsBtn = {
-            class: 'file-btn empty',
-            row: row.code + ' — ' + row.name,
-            count: 0,
-          };
-        }
-      } catch (e) {
-        docsBtn = { class: 'file-btn empty', row: row.code + ' — ' + row.name, count: 0 };
+    try {
+      const count = documentCounts.get(row.id) || 0;
+      if (count) {
+        docsBtn = {
+          class: 'file-btn',
+          row: row.code + ' — ' + row.name,
+          count,
+        };
+      } else {
+        docsBtn = {
+          class: 'file-btn empty',
+          row: row.code + ' — ' + row.name,
+          count: 0,
+        };
       }
+    } catch (e) {
+      docsBtn = { class: 'file-btn empty', row: row.code + ' — ' + row.name, count: 0 };
     }
 
     return {
@@ -166,7 +163,7 @@ function prepareIndexData(req, showDocs) {
   const exportUrl = '/export' + (qs ? '?' + qs : '');
   const hasActiveFilters = Object.keys(activeFilters).length > 0;
 
-  return { rows, groups, columns, total, filters, options, showDocs, exportUrl, hasActiveFilters };
+  return { rows, groups, columns, total, filters, options, exportUrl, hasActiveFilters };
 }
 
 module.exports = { prepareIndexData };

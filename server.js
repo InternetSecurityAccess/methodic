@@ -26,33 +26,6 @@ config.validateConfig();
 const PORT = config.PORT;
 const HOST = config.HOST;
 
-/**
- * Проверка: приватный ли IP-адрес (для доступа к кнопке "Документы").
- * @param {string} ip
- * @returns {boolean}
- */
-function isPrivateIp(ip) {
-  if (ip === '::1') return true;
-  const octets = String(ip).split('.').map(Number);
-  if (octets.length !== 4 || octets.some((part) => !Number.isInteger(part) || part < 0 || part > 255)) {
-    return false;
-  }
-  const [first, second] = octets;
-  return first === 10 || first === 127 ||
-    (first === 172 && second >= 16 && second <= 31) ||
-    (first === 192 && second === 168);
-}
-
-/**
- * Определить, идёт ли запрос с локального IP.
- * @param {import('express').Request} req
- * @returns {boolean}
- */
-function isLocal(req) {
-  const ip = String(req.socket?.remoteAddress || req.ip || '').replace(/^::ffff:/, '');
-  return isPrivateIp(ip);
-}
-
 const app = express();
 
 // ---------- Настройки ----------
@@ -115,8 +88,7 @@ app.get('/api/specialties', function (req, res) {
 
 // ---------- Публичные маршруты ----------
 app.get('/', (req, res) => {
-  const showDocs = isLocal(req);
-  const data = prepareIndexData(req, showDocs);
+  const data = prepareIndexData(req);
   res.render('index', data);
 });
 
