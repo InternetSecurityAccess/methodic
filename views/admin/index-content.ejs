@@ -1,0 +1,74 @@
+<div class="admin-header">
+  <div>
+    <h1>Образовательные программы</h1>
+    <div class="program-count">Всего: <strong><%= rows.length %></strong> записей</div>
+  </div>
+  <a href="/admin/new" class="btn btn-primary">
+    Добавить программу
+  </a>
+</div>
+
+<!-- Поиск -->
+<div class="search-bar">
+  <input type="text" id="searchInput" class="search-input" placeholder="Поиск по коду, наименованию, уровню...">
+  <span id="searchCount"></span>
+  <button type="button" class="btn btn-sm" onclick="clearSearch()" id="clearSearch" style="display:none">Сбросить</button>
+</div>
+
+<!-- Фильтры -->
+<form method="GET" class="admin-filters">
+  <div class="filter-grid">
+    <% columns.forEach(c => { %>
+      <% if (options[c.key]) { %>
+        <label>
+          <span><%= c.title %></span>
+          <select name="<%= c.key %>" class="filter-select">
+            <option value="">Все</option>
+            <% options[c.key].forEach(v => { %>
+              <option value="<%= v %>" <%= filters[c.key] === v ? 'selected' : '' %>><%= v %></option>
+            <% }) %>
+          </select>
+        </label>
+      <% } %>
+    <% }) %>
+  </div>
+</form>
+
+<section class="admin-card programs-card">
+<div class="admin-table-wrap">
+  <table class="admin-table" id="programsTable">
+    <thead>
+      <tr>
+        <th style="width:3rem">№</th>
+        <% columns.forEach(c => { %>
+          <th><%= c.title %></th>
+        <% }) %>
+        <th style="width:12rem">Действия</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (!rows.length) { %>
+        <tr><td colspan="<%= columns.length + 3 %>" class="empty-note">Нет данных</td></tr>
+      <% } %>
+      <% rows.forEach((row, i) => { %>
+        <tr class="program-row" data-search="<%= [row.code, row.name, row.level, row.duration, row.form].join(' ').toLowerCase() %>">
+          <td><%= i + 1 %></td>
+          <td><%= row.code %></td>
+          <td><%= row.name %></td>
+          <td><%= row.level %></td>
+          <td><%= row.duration %></td>
+          <td><%= row.form %></td>
+          <td>
+            <div class="row-actions">
+              <a href="/admin/<%= row.id %>/edit" class="btn btn-secondary btn-sm">Редактировать</a>
+              <form method="POST" action="/admin/<%= row.id %>/delete" class="inline-form delete-form" data-confirm="Удалить программу <%= row.code %> — <%= row.name %>?" style="display:inline">
+                <button type="submit" class="btn btn-danger btn-sm">Удалить</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+</section>

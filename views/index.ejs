@@ -1,0 +1,134 @@
+<%- include('partials/header', { title: 'Образовательные программы' }) %>
+
+<div class="wrap">
+  <h1>Образовательные программы ГБПОУ ИО «Черемховский горнотехнический колледж им. М.И. Щадова»</h1>
+
+  <div class="topline">
+    <div class="year-row">
+      <span class="year-label">Год:</span>
+      <% (options.year || []).forEach(y => {
+           const p = new URLSearchParams();
+           Object.entries(filters).forEach(([k, v]) => { if (v && k !== 'year') p.set(k, v); });
+           if (filters.year !== y) p.set('year', y);
+           const qs = p.toString();
+      %>
+        <a class="year-btn<%= filters.year === y ? ' active' : '' %>"
+           href="/<%= qs ? '?' + qs : '' %>"><%= y %></a>
+      <% }) %>
+    </div>
+    <div class="topline-actions">
+      <a class="export-link" href="<%= exportUrl %>" download>Скачать таблицу (Excel)</a>
+      <% if (hasActiveFilters) { %>
+        <a class="export-link reset-link" href="/">Сбросить фильтры</a>
+      <% } %>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>№</th>
+          <% columns.forEach(c => { %>
+            <% if (c.key === 'documents' && !showDocs) return; %>
+            <th class="th-tip" data-tip="<%= c.desc %>"><%= c.title %></th>
+            <% if (c.key === 'form') { %><th>Год / профиль</th><% } %>
+          <% }) %>
+        </tr>
+        <tr class="filter-row">
+          <th></th>
+          <% columns.forEach(c => { %>
+            <% if (c.key === 'documents' && !showDocs) return; %>
+            <th>
+              <% if (options[c.key]) { %>
+                <select class="col-filter" data-col="<%= c.key %>">
+                  <option value="">Все</option>
+                  <% options[c.key].forEach(v => { %>
+                    <option value="<%= v %>" <%= filters[c.key] === v ? 'selected' : '' %>><%= v %></option>
+                  <% }) %>
+                </select>
+              <% } %>
+            </th>
+            <% if (c.key === 'form') { %><th class="year-filter-cell"></th><% } %>
+          <% }) %>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (!groups.length) { %>
+          <tr><td colspan="<%= 1 + columns.length + (showDocs ? 1 : 0) %>" class="empty-note">
+            <% if (total === 0) { %>
+              Данные пока не заполнены. Дождитесь синхронизации.
+            <% } else { %>
+              Ничего не найдено. Измените фильтры.
+            <% } %>
+          </td></tr>
+        <% } %>
+        <% groups.forEach((group, groupIndex) => { %>
+          <tr class="specialty-group-row">
+            <td class="group-number"><%= groupIndex + 1 %></td>
+            <% columns.forEach(c => { %>
+              <% if (c.key === 'documents' && !showDocs) return; %>
+              <td class="group-cell <%= c.key === 'name' ? 'group-name' : '' %>">
+                <% if (c.key === 'code') { %><%= group.code || '—' %>
+                <% } else if (c.key === 'name') { %>
+                  <button type="button" class="group-toggle" data-group-key="group-<%= groupIndex %>" aria-expanded="false" aria-controls="<%= group.rows.map((item, itemIndex) => 'group-' + groupIndex + '-row-' + itemIndex).join(' ') %>">
+                    <span class="group-chevron" aria-hidden="true">›</span>
+                    <span><%= group.name || 'Без названия' %></span>
+                  </button>
+                <% } else if (c.key === 'level') { %><%= group.level || '—' %>
+                <% } else if (c.key === 'duration') { %><%= group.duration || '—' %>
+                <% } else if (c.key === 'form') { %><%= group.form || '—' %>
+                <% } %>
+              </td>
+              <% if (c.key === 'form') { %>
+                <td class="group-years"><%= group.yearCount %> <%= group.yearCount === 1 ? 'год' : (group.yearCount >= 2 && group.yearCount <= 4 ? 'года' : 'лет') %></td>
+              <% } %>
+            <% }) %>
+          </tr>
+          <% group.rows.forEach((row, rowIndex) => { %>
+            <tr class="program-detail-row" id="group-<%= groupIndex %>-row-<%= rowIndex %>" data-group-key="group-<%= groupIndex %>" hidden>
+              <td class="detail-number"><%= rowIndex + 1 %></td>
+              <% columns.forEach(c => { %>
+                <% if (c.key === 'documents' && !showDocs) return; %>
+                <td class="detail-cell">
+                  <% if (c.key === 'opop_doc' && row.opopBtn) {
+                       const b = row.opopBtn; %>
+                    <button class="<%= b.class %>" data-id="<%= row.id %>"
+                      data-opop-files="<%= JSON.stringify(b.files) %>"
+                      data-opop-prefix="<%= b.prefix %>" data-row="<%= b.row %>">
+                      <%= b.count > 0 ? 'Файлы ОПОП: ' + b.count : 'нет файлов' %>
+                    </button>
+                  <% } else if (c.key === 'documents' && row.docsBtn) {
+                       const b = row.docsBtn; %>
+                    <button class="<%= b.class %>" data-id="<%= row.id %>" data-row="<%= b.row %>">
+                      <%= b.count > 0 ? 'Документы: ' + b.count : 'нет файлов' %>
+                    </button>
+                  <% } %>
+                </td>
+                <% if (c.key === 'form') { %>
+                  <td class="detail-year">
+                    <strong><%= row.year || '—' %></strong>
+                    <% if (row.profile) { %><span class="detail-profile"><%= row.profile %></span><% } %>
+                  </td>
+                <% } %>
+              <% }) %>
+            </tr>
+          <% }) %>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div id="overlay" class="overlay">
+  <div class="modal">
+    <div class="modal-head">
+      <div id="modal-title" class="modal-title"></div>
+      <button id="modal-close" class="modal-close" aria-label="Закрыть">×</button>
+    </div>
+    <input id="modal-filter" class="modal-filter" placeholder="Поиск по названию или папке…">
+    <div id="modal-body" class="modal-body"></div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,62 @@
+<div class="admin-header">
+  <h1>Глобальные справочники</h1>
+</div>
+
+<% types.forEach((type, ti) => { %>
+  <section class="admin-card reference-section">
+    <div class="section-heading"><div><h2><%= typeNames[type] %></h2><p>Записей: <strong><%= (type === 'level' ? level : (type === 'form' ? form : (type === 'duration' ? duration : document_category))).length %></strong></p></div></div>
+
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th class="col-number">№</th>
+            <th>Значение</th>
+            <th class="col-actions">Действия</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% (type === 'level' ? level : (type === 'form' ? form : (type === 'duration' ? duration : document_category))).forEach((item, i) => { %>
+            <tr>
+              <td><%= i + 1 %></td>
+              <td>
+                <form method="POST" action="/admin/references/<%= item.id %>/edit" class="table-edit-form reference-edit-form">
+                  <input type="hidden" name="type" value="<%= type %>">
+                  <input class="table-input" type="text" name="value" value="<%= item.value %>" required aria-label="Значение справочника">
+                  <button type="submit" class="btn btn-primary btn-sm">Сохранить</button>
+                </form>
+              </td>
+              <td>
+                <div class="row-actions table-actions">
+                  <% if (i > 0) { %>
+                    <form method="POST" action="/admin/references/<%= item.id %>/move" style="display:inline">
+                      <input type="hidden" name="direction" value="up">
+                      <button type="submit" class="btn btn-secondary btn-sm" title="Вверх">Выше</button>
+                    </form>
+                  <% } %>
+                  <% if (i < (type === 'level' ? level.length : (type === 'form' ? form.length : (type === 'duration' ? duration.length : document_category.length))) - 1) { %>
+                    <form method="POST" action="/admin/references/<%= item.id %>/move" style="display:inline">
+                      <input type="hidden" name="direction" value="down">
+                      <button type="submit" class="btn btn-secondary btn-sm" title="Вниз">Ниже</button>
+                    </form>
+                  <% } %>
+                  <form method="POST" action="/admin/references/<%= item.id %>/delete" class="inline-form delete-form" data-confirm="Удалить?">
+                    <button type="submit" class="btn btn-danger btn-sm">Удалить</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+
+    <form method="POST" action="/admin/references" class="add-form reference-add-form">
+      <div class="add-row">
+        <input type="hidden" name="type" value="<%= type %>">
+        <input type="text" name="value" placeholder="Новое значение" required style="flex:1">
+        <button type="submit" class="btn btn-primary btn-sm">Добавить</button>
+      </div>
+    </form>
+  </section>
+<% }) %>

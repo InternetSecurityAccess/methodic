@@ -1,0 +1,50 @@
+<div class="admin-header">
+  <div>
+    <h1>Справочник специальностей</h1>
+    <div class="program-count">Всего: <strong><%= items.length %></strong> записей</div>
+  </div>
+</div>
+
+<div class="admin-card">
+  <div class="admin-table-wrap">
+    <table class="admin-table specialties-table">
+      <thead><tr>
+        <th class="col-number">№</th><th>Код</th><th>Наименование</th>
+        <th>Уровень образования</th><th>Срок обучения</th><th>Форма обучения</th><th class="col-actions">Действия</th>
+      </tr></thead>
+      <tbody>
+        <% if (!items.length) { %><tr><td colspan="7" class="empty-note">Справочник пока пуст</td></tr><% } %>
+        <% items.forEach((item, i) => { %>
+          <tr>
+            <td class="cell-muted"><%= i + 1 %></td>
+            <td><input form="specialty-edit-<%= item.id %>" class="table-input code-input" type="text" name="code" value="<%= item.code %>" required aria-label="Код специальности"></td>
+            <td><input class="table-input name-input" type="text" name="name" value="<%= item.name %>" required aria-label="Наименование" form="specialty-edit-<%= item.id %>"></td>
+            <td><select class="table-input" name="level_id" aria-label="Уровень образования" form="specialty-edit-<%= item.id %>"><option value="">Не указан</option><% levels.forEach(l => { %><option value="<%= l.id %>" <%= item.level_id == l.id ? 'selected' : '' %>><%= l.value %></option><% }) %></select></td>
+            <td><select class="table-input" name="duration_id" aria-label="Срок обучения" form="specialty-edit-<%= item.id %>"><option value="">Не указан</option><% durations.forEach(d => { %><option value="<%= d.id %>" <%= item.duration_id == d.id ? 'selected' : '' %>><%= d.value %></option><% }) %></select></td>
+            <td><select class="table-input" name="form_id" aria-label="Форма обучения" form="specialty-edit-<%= item.id %>"><option value="">Не указана</option><% forms.forEach(f => { %><option value="<%= f.id %>" <%= item.form_id == f.id ? 'selected' : '' %>><%= f.value %></option><% }) %></select></td>
+            <td><div class="row-actions table-actions">
+              <form id="specialty-edit-<%= item.id %>" method="POST" action="/admin/specialties/<%= item.id %>/edit" class="table-edit-form"></form><button type="submit" form="specialty-edit-<%= item.id %>" class="btn btn-primary btn-sm">Сохранить</button>
+              <form method="POST" action="/admin/specialties/<%= item.id %>/delete" class="inline-form delete-form" data-confirm="Удалить специальность <%= item.code %> — <%= item.name %>?"><button type="submit" class="btn btn-danger btn-sm">Удалить</button></form>
+              <div class="order-actions">
+                <% if (i > 0) { %><form method="POST" action="/admin/specialties/<%= item.id %>/move"><input type="hidden" name="direction" value="up"><button type="submit" class="btn btn-secondary btn-sm" aria-label="Переместить вверх">Выше</button></form><% } %>
+                <% if (i < items.length - 1) { %><form method="POST" action="/admin/specialties/<%= item.id %>/move"><input type="hidden" name="direction" value="down"><button type="submit" class="btn btn-secondary btn-sm" aria-label="Переместить вниз">Ниже</button></form><% } %>
+              </div>
+            </div></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<section class="admin-card add-card">
+  <div class="section-heading"><div><h2>Добавить специальность</h2><p>Заполните код, наименование и параметры обучения.</p></div></div>
+  <form method="POST" action="/admin/specialties" class="add-specialty-grid">
+    <label class="form-group"><span>Код специальности</span><input type="text" name="code" placeholder="Например, 09.02.07" required></label>
+    <label class="form-group"><span>Наименование</span><input type="text" name="name" placeholder="Название специальности" required></label>
+    <label class="form-group"><span>Уровень образования</span><select name="level_id"><option value="">Не указан</option><% levels.forEach(l => { %><option value="<%= l.id %>"><%= l.value %></option><% }) %></select></label>
+    <label class="form-group"><span>Срок обучения</span><select name="duration_id"><option value="">Не указан</option><% durations.forEach(d => { %><option value="<%= d.id %>"><%= d.value %></option><% }) %></select></label>
+    <label class="form-group"><span>Форма обучения</span><select name="form_id"><option value="">Не указана</option><% forms.forEach(f => { %><option value="<%= f.id %>"><%= f.value %></option><% }) %></select></label>
+    <div class="form-group form-submit"><span>&nbsp;</span><button type="submit" class="btn btn-primary">Добавить специальность</button></div>
+  </form>
+</section>

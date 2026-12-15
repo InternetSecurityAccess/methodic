@@ -1,0 +1,15 @@
+{
+  "worktrees": {},
+  "sessions": {
+    "ses_d84aa5975ffeAVl2wDNxguQWIH": {
+      "worktreeId": null,
+      "createdAt": "2026-12-15T20:12:20.507Z"
+    }
+  },
+  "tabOrder": {
+    "local": [
+      "ses_d84ac482affeH08gHN5Rm3T0TX",
+      "ses_d84aa5975ffeAVl2wDNxguQWIH"
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> — Админка</title>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-body">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <a href="/admin" class="admin-logo">Methodic Admin</a>
+      <button type="button" class="theme-toggle" id="adminThemeToggle" aria-label="Включить тёмную тему" aria-pressed="false">Тёмная тема</button>
+      <nav>
+        <a href="/admin" class="nav-link<%= currentPath === '/admin' ? ' active' : '' %>">Программы</a>
+        <a href="/admin/specialties" class="nav-link<%= currentPath === '/admin/specialties' ? ' active' : '' %>">Специальности</a>
+        <a href="/admin/references" class="nav-link<%= currentPath === '/admin/references' ? ' active' : '' %>">Справочники</a>
+        <a href="/" class="nav-link" target="_blank">Публичная страница</a>
+        <form method="POST" action="/admin/logout" class="logout-form">
+          <button type="submit" class="nav-link logout-btn">Выйти</button>
+        </form>
+      </nav>
+    </aside>
+    <main class="admin-main">
+      <%- content %>
+    </main>
+  </div>
+  <script src="/js/admin.js?v=9" defer></script>
+</body>
+</html>

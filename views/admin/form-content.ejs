@@ -1,0 +1,102 @@
+<div class="admin-header">
+  <h1><%= isEdit ? 'Редактирование программы' : 'Новая программа' %></h1>
+  <a href="/admin" class="btn btn-secondary">
+    <span class="btn-icon">←</span> Назад к списку
+  </a>
+</div>
+
+<% if (error) { %>
+  <div class="admin-alert alert-error"><%= error %></div>
+<% } %>
+
+<form method="POST" action="<%= action %>" class="admin-form" id="program-form" data-upload-url="<%= isEdit ? '/admin/' + row.id + '/upload' : '' %>">
+  <fieldset>
+    <legend>Специальность</legend>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="specialty_id">Специальность *</label>
+        <select id="specialty_id" name="specialty_id">
+          <option value="">— Выберите специальность —</option>
+          <% specialties.forEach(s => { %>
+            <option value="<%= s.id %>" data-code="<%= s.code %>" data-name="<%= s.name %>" data-level="<%= s.level_name || '' %>" data-duration="<%= s.duration_name || '' %>" data-form="<%= s.form_name || '' %>"
+              <%= row.specialty_id == s.id ? 'selected' : '' %>><%= s.code %> — <%= s.name %></option>
+          <% }) %>
+        </select>
+      </div>
+      <input type="hidden" id="code" name="code" value="<%= row.code || '' %>">
+      <input type="hidden" id="name" name="name" value="<%= row.name || '' %>">
+      <div class="form-group">
+        <label for="year">Год *</label>
+        <input type="text" id="year" name="year" value="<%= row.year %>" required placeholder="2026">
+      </div>
+      <div class="form-group">
+        <label for="profile">Профиль</label>
+        <input type="text" id="profile" name="profile" value="<%= row.profile %>" placeholder="Веб-разработка">
+      </div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>Загрузка файлов</legend>
+    <div class="file-groups">
+      <div class="file-group">
+        <label>ОПОП — основная профессиональная образовательная программа</label>
+        <% const opopFiles = Array.isArray(row.link_opop) ? row.link_opop : []; %>
+        <% if (opopFiles.length) { %>
+          <div class="file-list" id="opop-list">
+            <% opopFiles.forEach((f, idx) => { %>
+              <div class="file-item">
+                <a href="<%= f.url %>" target="_blank" rel="noopener noreferrer"><%= f.name %></a>
+                <button type="button" class="btn-remove-file" data-field="link_opop" data-idx="<%= idx %>">&times;</button>
+              </div>
+            <% }) %>
+          </div>
+        <% } %>
+        <div class="file-upload-area">
+          <input type="file" id="opop-file-input" class="file-input" multiple data-upload-field="link_opop">
+          <button type="button" class="btn btn-primary btn-upload" data-field="link_opop">Загрузить</button>
+        </div>
+      </div>
+
+      <div class="file-group document-categories-group">
+        <label>Документы по категориям</label>
+        <% if (!documentCategories.length) { %>
+          <p class="form-hint">Сначала добавьте категории в разделе «Справочники».</p>
+        <% } %>
+        <% documentCategories.forEach(category => { const files = documentFiles.filter(file => file.category_id === category.id); %>
+          <section class="document-category-upload">
+            <div class="document-category-heading">
+              <strong><%= category.value %></strong>
+              <span class="document-category-count"><%= files.length %> файлов</span>
+            </div>
+            <% if (files.length) { %>
+              <div class="file-list">
+                <% files.forEach(file => { %>
+                  <div class="file-item">
+                    <a href="<%= file.url %>" target="_blank" rel="noopener noreferrer"><%= file.name %></a>
+                    <button type="button" class="btn-remove-file btn-delete-document" data-delete-url="/admin/<%= row.id %>/documents/<%= file.id %>/delete" aria-label="Удалить документ">Удалить</button>
+                  </div>
+                <% }) %>
+              </div>
+            <% } else { %>
+              <p class="form-hint">В этой категории пока нет файлов.</p>
+            <% } %>
+            <div class="file-upload-area">
+              <input type="file" class="file-input" multiple data-upload-field="documents-<%= category.id %>">
+              <button type="button" class="btn btn-primary btn-upload" data-field="link_documents" data-category-id="<%= category.id %>">Загрузить в категорию</button>
+            </div>
+          </section>
+        <% }) %>
+      </div>
+    </div>
+  </fieldset>
+
+  <input type="hidden" name="link_opop" value='<%= JSON.stringify(row.link_opop || []) %>'>
+  <input type="hidden" id="upload_field" name="field" value="">
+  <input type="hidden" id="upload_files" name="files_list" value="">
+
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+    <a href="/admin" class="btn btn-secondary">Отмена</a>
+  </div>
+</form>
