@@ -160,7 +160,7 @@
     });
   });
 
-  // Фильтры по колонкам (text): применяются при Enter
+  // Фильтры по колонкам (text): применяются через 1 секунду после остановки ввода
   document.querySelectorAll('.col-filter-text').forEach(input => {
     let timer;
     input.addEventListener('input', () => {
@@ -174,7 +174,7 @@
           if (t.value) q.set(t.dataset.col, t.value);
         });
         window.location.search = q.toString();
-      }, 400);
+      }, 1000);
     });
     input.addEventListener('keydown', e => {
       if (e.key === 'Enter') {
