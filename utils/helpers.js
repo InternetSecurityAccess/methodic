@@ -6,6 +6,9 @@
 
 const { FILTERABLE, DIRECT_FILTERABLE, SPECIALTY_FILTERABLE, JOIN_FILTERABLE } = require('./links');
 
+/** Поля, которые хранятся как JSON и ищутся по подстроке. */
+const TEXT_SEARCHABLE = ['opop_doc', 'documents'];
+
 /**
  * Парсинг JSON-поля с обработкой ошибок.
  * @param {string|null} val
@@ -66,6 +69,42 @@ function buildJoinWhere(query) {
     }
   }
   return [conds.length ? 'AND ' + conds.join(' AND ') : '', params];
+}
+
+/**
+ * Построение WHERE-условия для текстового поиска по JSON-полям.
+ * @param {Record<string, string>} query
+ * @returns {[string, unknown[]]}
+ */
+function buildTextSearchWhere(query) {
+  const conds = [];
+  const params = [];
+  for (const f of TEXT_SEARCHABLE) {
+    const v = String(query[f] || '').trim();
+    if (v) {
+      if (f === 'opop_doc') {
+        conds.push(`UPPER(COALESCE(${f}, '')) LIKE UPPER(?)`);
+        params.push('%' + v + '%');
+      } else if (f === 'documents') {
+        // documents — ищем в program_documents через EXISTS
+        // (добавляется отдельно в buildWhere)
+      }
+    }
+  }
+  return [conds.length ? 'AND ' + conds.join(' AND ') : '', params];
+}
+
+/**
+ * Получить EXISTS-условие для поиска документов по имени файла.
+ * @param {Record<string, string>} query
+ * @returns {[string, unknown[]]}
+ */
+function buildDocumentsWhere(query) {
+  const v = String(query.documents || '').trim();
+  if (v) {
+    return [`AND EXISTS (SELECT 1 FROM program_documents pd WHERE pd.program_id = p.id AND UPPER(pd.name) LIKE UPPER(?))`, ['%' + v + '%']];
+  }
+  return ['', []];
 }
 
 /**
@@ -146,4 +185,4 @@ function escCsv(v) {
   return '"' + protectedValue.replace(/"/g, '""') + '"';
 }
 
-module.exports = { safeParse, buildWhere, buildJoinWhere, collectOptions, collectAllOptions, escCsv };
+module.exports = { safeParse, buildWhere, buildJoinWhere, buildTextSearchWhere, buildDocumentsWhere, collectOptions, collectAllOptions, escCsv };

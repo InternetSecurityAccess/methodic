@@ -38,9 +38,9 @@ table th:nth-child(9), table td:nth-child(9) { width: 7.5rem; text-align: center
 
 /* Строка фильтров под шапкой */
 .filter-row th { background: #f7f9fb; padding: 0.4em 0.5em; }
-.col-filter { width: 100%; padding: 0.3em 0.4em; font-size: 0.8125em; font-family: inherit;
+.col-filter, .col-filter-text { width: 100%; padding: 0.3em 0.4em; font-size: 0.8125em; font-family: inherit;
               border: 1px solid #c8d0d7; border-radius: 0.25rem; background: #fff; color: #222; }
-.col-filter:focus { outline: none; border-color: #1a73a8; }
+.col-filter:focus, .col-filter-text:focus { outline: none; border-color: #1a73a8; }
 
 .file-btn { background: #1a73a8; color: #fff; border: none; border-radius: 0.25rem;
             padding: 0.333em 0.833em; cursor: pointer; font-size: 0.8125em; white-space: nowrap; }

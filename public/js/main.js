@@ -154,7 +154,7 @@
     groupRow.classList.toggle('is-expanded', !expanded);
   });
 
-  // Фильтры по колонкам: применяются сразу при выборе значения
+  // Фильтры по колонкам (select): применяются сразу при выборе значения
   document.querySelectorAll('.col-filter').forEach(sel => {
     sel.addEventListener('change', () => {
       const q = new URLSearchParams();
@@ -162,6 +162,37 @@
         if (s.value) q.set(s.dataset.col, s.value);
       });
       window.location.search = q.toString();
+    });
+  });
+
+  // Фильтры по колонкам (text): применяются при Enter
+  document.querySelectorAll('.col-filter-text').forEach(input => {
+    let timer;
+    input.addEventListener('input', () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        const q = new URLSearchParams();
+        document.querySelectorAll('.col-filter').forEach(s => {
+          if (s.value) q.set(s.dataset.col, s.value);
+        });
+        document.querySelectorAll('.col-filter-text').forEach(t => {
+          if (t.value) q.set(t.dataset.col, t.value);
+        });
+        window.location.search = q.toString();
+      }, 400);
+    });
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const q = new URLSearchParams();
+        document.querySelectorAll('.col-filter').forEach(s => {
+          if (s.value) q.set(s.dataset.col, s.value);
+        });
+        document.querySelectorAll('.col-filter-text').forEach(t => {
+          if (t.value) q.set(t.dataset.col, t.value);
+        });
+        window.location.search = q.toString();
+      }
     });
   });
 })();

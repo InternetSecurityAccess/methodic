@@ -6,7 +6,7 @@
 
 const db = require('../database/db');
 const { columns, FILTERABLE } = require('../utils/links');
-const { buildWhere, buildJoinWhere, collectAllOptions, safeParse } = require('../utils/helpers');
+const { buildWhere, buildJoinWhere, buildTextSearchWhere, buildDocumentsWhere, collectAllOptions, safeParse } = require('../utils/helpers');
 
 /**
  * Подготовить данные для рендера главной страницы.
@@ -22,7 +22,9 @@ function prepareIndexData(req) {
 
   const [where, params] = buildWhere(query);
   const [joinWhere, joinParams] = buildJoinWhere(query);
-  const allParams = [...params, ...joinParams];
+  const [textWhere, textParams] = buildTextSearchWhere(query);
+  const [docsWhere, docsParams] = buildDocumentsWhere(query);
+  const allParams = [...params, ...joinParams, ...textParams, ...docsParams];
   const total = db.prepare(`
     SELECT COUNT(*) AS n
     FROM programs p
@@ -32,6 +34,8 @@ function prepareIndexData(req) {
     LEFT JOIN "reference_values" rv_form ON s.form_id = rv_form.id AND rv_form.type = 'form'
     ${where}
     ${joinWhere}
+    ${textWhere}
+    ${docsWhere}
   `).get(...allParams).n;
 
   const allRows = db.prepare(`
@@ -44,6 +48,8 @@ function prepareIndexData(req) {
     LEFT JOIN "reference_values" rv_form ON s.form_id = rv_form.id AND rv_form.type = 'form'
     ${where}
     ${joinWhere}
+    ${textWhere}
+    ${docsWhere}
     ORDER BY s.code, p.year, p.profile
   `).all(...allParams);
 

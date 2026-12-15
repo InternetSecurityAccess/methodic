@@ -37,9 +37,20 @@
                     <option value="<%= v %>" <%= filters[c.key] === v ? 'selected' : '' %>><%= v %></option>
                   <% }) %>
                 </select>
+              <% } else { %>
+                <input type="text" class="col-filter-text" data-col="<%= c.key %>" placeholder="Поиск…">
               <% } %>
             </th>
-            <% if (c.key === 'form') { %><th class="year-filter-cell"></th><% } %>
+            <% if (c.key === 'form') { %>
+              <th>
+                <select class="col-filter" data-col="year">
+                  <option value="">Все</option>
+                  <% (options.year || []).forEach(y => { %>
+                    <option value="<%= y %>" <%= filters.year === y ? 'selected' : '' %>><%= y %></option>
+                  <% }) %>
+                </select>
+              </th>
+            <% } %>
           <% }) %>
         </tr>
       </thead>

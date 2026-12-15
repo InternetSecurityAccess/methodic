@@ -7,7 +7,7 @@
 
 const db = require('../database/db');
 const { columns, FILTERABLE } = require('../utils/links');
-const { safeParse, buildWhere, buildJoinWhere, escCsv } = require('../utils/helpers');
+const { safeParse, buildWhere, buildJoinWhere, buildTextSearchWhere, buildDocumentsWhere, escCsv } = require('../utils/helpers');
 
 /**
  * Контроллер для /export — генерация CSV с учётом фильтров.
@@ -25,7 +25,9 @@ function exportCsv(req, res, next) {
 
     const [where, params] = buildWhere(query);
     const [joinWhere, joinParams] = buildJoinWhere(query);
-    const allParams = [...params, ...joinParams];
+    const [textWhere, textParams] = buildTextSearchWhere(query);
+    const [docsWhere, docsParams] = buildDocumentsWhere(query);
+    const allParams = [...params, ...joinParams, ...textParams, ...docsParams];
 
     const rows = db.prepare(`
       SELECT p.*, s.code, s.name, rv_level.value AS level, rv_duration.value AS duration, rv_form.value AS form
@@ -36,6 +38,8 @@ function exportCsv(req, res, next) {
       LEFT JOIN "reference_values" rv_form ON s.form_id = rv_form.id AND rv_form.type = 'form'
       ${where}
       ${joinWhere}
+      ${textWhere}
+      ${docsWhere}
       ORDER BY s.code, p.year, p.profile
     `).all(...allParams);
 
