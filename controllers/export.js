@@ -44,21 +44,16 @@ function exportCsv(req, res, next) {
     const lines = rows.map(r => columns.map(c => {
       if (c.key === 'opop_doc') {
         const files = safeParse(r.link_opop);
-        const prefix = 'ОПОП_' + (r.code || '') + '_' + (r.name || '');
-        return escCsv(files.map((f, i) => {
-          const label = i === 0 ? prefix : prefix + '_' + f.name;
-          return label + ' — ' + f.url;
-        }).join('\n'));
+        return escCsv(files.map(f => f.name || '').join('\n'));
       }
       if (c.key === 'documents') {
         const files = db.prepare(`
-          SELECT c.value AS category, d.name, d.url
+          SELECT d.name
           FROM program_documents d
-          JOIN reference_values c ON c.id = d.category_id
           WHERE d.program_id = ?
-          ORDER BY c.sort_order, c.value, d.sort_order, d.id
+          ORDER BY d.sort_order, d.id
         `).all(r.id);
-        return escCsv(files.map(f => '[' + f.category + '] ' + f.name + ' — ' + f.url).join('\n'));
+        return escCsv(files.map(f => f.name || '').join('\n'));
       }
       return escCsv(r[c.key]);
     }).join(';'));

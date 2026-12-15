@@ -138,11 +138,22 @@ function prepareIndexData(req) {
     group.rows.push(row);
     if (row.year != null && String(row.year).trim()) group.years.add(String(row.year));
   }
-  const groups = [...groupMap.values()].map(group => ({
-    ...group,
-    years: [...group.years].sort((a, b) => String(b).localeCompare(String(a), 'ru', { numeric: true })),
-    yearCount: group.years.size,
-  }));
+  const groups = [...groupMap.values()].map(group => {
+    // Общее кол-во файлов ОПОП по специальности
+    let totalOpop = 0;
+    let totalDocs = 0;
+    group.rows.forEach(r => {
+      totalOpop += safeParse(r.link_opop).length;
+      totalDocs += documentCounts.get(r.id) || 0;
+    });
+    return {
+      ...group,
+      years: [...group.years].sort((a, b) => String(b).localeCompare(String(a), 'ru', { numeric: true })),
+      yearCount: group.years.size,
+      totalOpop,
+      totalDocs,
+    };
+  });
 
   // Явно собираем filters
   const filters = {};

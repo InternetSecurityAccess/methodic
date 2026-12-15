@@ -7,13 +7,8 @@ h1 { font-size: 1.35rem; margin: 0 0 1rem; font-weight: normal; }
 
 /* Верхняя панель: кнопки года + действия */
 .topline { margin-bottom: 0.75rem; }
-.year-row { display: flex; flex-wrap: wrap; gap: 0.375rem; align-items: center; margin-bottom: 0.5rem; }
-.year-label { font-size: 0.8125em; color: #555; margin-right: 0.25rem; }
-.year-btn { display: inline-block; padding: 0.3em 0.9em; border: 1px solid #1a73a8;
-            border-radius: 1rem; color: #1a73a8; text-decoration: none; font-size: 0.8125em; }
-.year-btn:hover { background: #dceaf3; }
-.year-btn.active { background: #1a73a8; color: #fff; }
-.topline-actions { display: flex; gap: 0.75rem; }
+.topline-actions { display: flex; gap: 0.75rem; align-items: center; }
+.expand-hint { font-size: 0.8125em; color: #1a73a8; font-style: italic; }
 
 .export-link { display: inline-block; padding: 0.375em 0.75em; border: 1px solid #1a73a8;
                border-radius: 0.25rem; color: #1a73a8; text-decoration: none; font-size: 0.8125em; }
@@ -114,11 +109,8 @@ footer { margin-top: 1.25rem; color: #777; font-size: 0.8125em; text-align: cent
 .specialty-group-row:hover { background: #e0eaf2; }
 .specialty-group-row.is-expanded td { border-bottom-color: #9fb6c7; }
 .group-number { color: #647482; font-weight: bold; text-align: center !important; }
-.group-chevron-row { display: inline-block; color: #1a73a8; font-size: 1.35em; line-height: 1; margin-right: .4rem; transition: transform .15s ease; }
-.group-chevron-cell { display: inline-block; color: #1a73a8; font-size: 1.2em; margin-left: .6rem; transition: transform .15s ease; opacity: .6; }
-.specialty-group-row.is-expanded .group-chevron-cell { transform: rotate(90deg); opacity: 1; }
-.group-cell-content { margin-right: .2rem; }
 .group-cell { font-weight: 600; }
+.file-count-badge { color: #526574; font-size: .85em; }
 .group-name { min-width: 16rem; }
 .group-toggle { display: flex; align-items: flex-start; gap: .45rem; width: 100%; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; font: inherit; font-weight: 700; cursor: pointer; }
 .group-toggle:hover { color: #155a82; }
