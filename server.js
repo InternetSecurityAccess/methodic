@@ -18,7 +18,7 @@ const { exportCsv } = require('./controllers/export');
 const { index: adminIndex, newForm, create, editForm, update, remove } = require('./controllers/admin');
 const { upload, handleUpload, deleteDocument } = require('./controllers/upload');
 const { loginForm, login, logout } = require('./controllers/auth');
-const { requireAuth } = require('./middleware/auth');
+const { requireAuth, requireLocal } = require('./middleware/auth');
 const { index: referencesIndex, create: refCreate, update: refUpdate, remove: refRemove, move: refMove, toggle: refToggle } = require('./controllers/references');
 const { index: specialtiesIndex, create: specCreate, update: specUpdate, remove: specRemove, move: specMove } = require('./controllers/specialties');
 
@@ -98,30 +98,30 @@ app.get('/export', exportCsv);
 // ---------- Маршруты админки ----------
 app.get('/admin/login', loginForm);
 app.post('/admin/login', login);
-app.post('/admin/logout', requireAuth, logout);
+app.post('/admin/logout', requireAuth, requireLocal, logout);
 
-app.get('/admin', requireAuth, adminIndex);
-app.get('/admin/new', requireAuth, newForm);
-app.post('/admin', requireAuth, create);
-app.get('/admin/:id/edit', requireAuth, editForm);
-app.post('/admin/:id/edit', requireAuth, update);
-app.post('/admin/:id/delete', requireAuth, remove);
-app.post('/admin/:id/upload', requireAuth, upload, handleUpload);
-app.post('/admin/:id/documents/:documentId/delete', requireAuth, deleteDocument);
+app.get('/admin', requireAuth, requireLocal, adminIndex);
+app.get('/admin/new', requireAuth, requireLocal, newForm);
+app.post('/admin', requireAuth, requireLocal, create);
+app.get('/admin/:id/edit', requireAuth, requireLocal, editForm);
+app.post('/admin/:id/edit', requireAuth, requireLocal, update);
+app.post('/admin/:id/delete', requireAuth, requireLocal, remove);
+app.post('/admin/:id/upload', requireAuth, requireLocal, upload, handleUpload);
+app.post('/admin/:id/documents/:documentId/delete', requireAuth, requireLocal, deleteDocument);
 
 // ---------- Справочники ----------
-app.get('/admin/references', requireAuth, referencesIndex);
-app.post('/admin/references', requireAuth, refCreate);
-app.post('/admin/references/:id/edit', requireAuth, refUpdate);
-app.post('/admin/references/:id/delete', requireAuth, refRemove);
-app.post('/admin/references/:id/move', requireAuth, refMove);
-app.post('/admin/references/:id/toggle', requireAuth, refToggle);
+app.get('/admin/references', requireAuth, requireLocal, referencesIndex);
+app.post('/admin/references', requireAuth, requireLocal, refCreate);
+app.post('/admin/references/:id/edit', requireAuth, requireLocal, refUpdate);
+app.post('/admin/references/:id/delete', requireAuth, requireLocal, refRemove);
+app.post('/admin/references/:id/move', requireAuth, requireLocal, refMove);
+app.post('/admin/references/:id/toggle', requireAuth, requireLocal, refToggle);
 
-app.get('/admin/specialties', requireAuth, specialtiesIndex);
-app.post('/admin/specialties', requireAuth, specCreate);
-app.post('/admin/specialties/:id/edit', requireAuth, specUpdate);
-app.post('/admin/specialties/:id/delete', requireAuth, specRemove);
-app.post('/admin/specialties/:id/move', requireAuth, specMove);
+app.get('/admin/specialties', requireAuth, requireLocal, specialtiesIndex);
+app.post('/admin/specialties', requireAuth, requireLocal, specCreate);
+app.post('/admin/specialties/:id/edit', requireAuth, requireLocal, specUpdate);
+app.post('/admin/specialties/:id/delete', requireAuth, requireLocal, specRemove);
+app.post('/admin/specialties/:id/move', requireAuth, requireLocal, specMove);
 
 // ---------- 404 ----------
 app.use((req, res) => res.status(404).send('Страница не найдена'));

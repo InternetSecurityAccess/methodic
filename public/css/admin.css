@@ -710,7 +710,7 @@ legend {
 
 /* Категории документов в форме образовательной программы */
 .document-categories-group { display: grid; gap: 14px; }
-.document-category-upload { border: 1px solid var(--admin-border, #d9dee7); border-radius: 10px; padding: 14px; background: var(--admin-surface, #fff); }
+.document-category-upload { border: 1px solid var(--admin-border, #d9dee7); border-radius: 10px; padding: 14px; background: var(--admin-surface, #ffffff00); }
 .document-category-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
 .document-category-count, .form-hint { color: var(--admin-muted, #687386); font-size: 13px; }
 .document-category-upload .file-list { margin: 8px 0 12px; }
