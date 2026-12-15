@@ -16,7 +16,7 @@
 </div>
 
 <!-- Фильтры -->
-<form method="GET" class="admin-filters">
+<form method="GET" class="admin-filters" id="filterForm">
   <div class="filter-grid">
     <% columns.forEach(c => { %>
       <% if (options[c.key]) { %>
@@ -31,6 +31,12 @@
         </label>
       <% } %>
     <% }) %>
+  </div>
+  <div class="filter-actions">
+    <button type="submit" class="btn btn-primary btn-sm">Применить</button>
+    <% var resetParams = new URLSearchParams();
+       columns.forEach(c => { if (options[c.key]) resetParams.set(c.key, ''); }); %>
+    <a href="/admin?<%= resetParams.toString() %>" class="btn btn-secondary btn-sm">Сбросить</a>
   </div>
 </form>
 

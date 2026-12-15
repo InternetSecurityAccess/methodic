@@ -231,6 +231,71 @@
     });
   }
 
+  // ========== Фильтры админки — автоотправка при изменении ==========
+
+  /**
+   * Инициализация фильтров: отправка формы при смене select.
+   */
+  function initAdminFilters() {
+    var form = document.getElementById('filterForm');
+    if (!form) return;
+
+    form.addEventListener('change', function (e) {
+      if (e.target.tagName === 'SELECT' && e.target.name) {
+        form.submit();
+      }
+    });
+  }
+
+  // ========== Аккордеон справочников ==========
+
+  /**
+   * Инициализация аккордеона в разделе "Глобальные справочники".
+   */
+  function initReferenceAccordion() {
+    var toggles = document.querySelectorAll('.accordion-toggle');
+    if (!toggles.length) return;
+
+    toggles.forEach(function (toggle) {
+      var storageKey = 'methodic-accordion-';
+      var section = toggle.closest('.reference-section');
+      if (!section) return;
+
+      var type = section.getAttribute('data-accordion-type');
+      if (type) storageKey += type;
+
+      var body = document.getElementById(toggle.getAttribute('aria-controls'));
+      if (!body) return;
+
+      // Загрузить состояние из localStorage
+      var collapsed = false;
+      try { collapsed = localStorage.getItem(storageKey) === 'true'; } catch (e) {}
+
+      if (collapsed) {
+        toggle.setAttribute('aria-expanded', 'false');
+        body.classList.add('collapsed');
+      } else {
+        toggle.setAttribute('aria-expanded', 'true');
+        body.classList.remove('collapsed');
+      }
+
+      toggle.addEventListener('click', function () {
+        var isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!isExpanded));
+        body.classList.toggle('collapsed');
+
+        try { localStorage.setItem(storageKey, String(isExpanded)); } catch (e) {}
+      });
+
+      toggle.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          toggle.click();
+        }
+      });
+    });
+  }
+
   // ========== Инициализация ==========
 
   function init() {
@@ -240,6 +305,8 @@
     initRemoveFileButtons();
     initUploadButtons();
     initAutoFill();
+    initAdminFilters();
+    initReferenceAccordion();
   }
 
   if (document.readyState === 'loading') {

@@ -646,6 +646,7 @@ legend {
 .admin-filters { background: var(--admin-white); border: 1px solid var(--admin-border); border-radius: 10px; padding: 1rem; }
 .filter-grid label { min-width: 170px; flex: 1 1 170px; }
 .filter-grid label > span { display: block; margin-bottom: .35rem; color: var(--admin-text-light); font-size: .8rem; }
+.filter-actions { display: flex; gap: .5rem; align-items: center; margin-top: 1rem; padding-top: .75rem; border-top: 1px solid var(--admin-border); }
 .search-bar { align-items: center; }
 .search-input { min-height: 40px; }
 .theme-toggle {
@@ -737,4 +738,44 @@ legend {
 }
 .admin-body[data-theme="dark"] .status-inactive {
   background: #3b1f26;
+}
+
+/* Аккордеон справочников */
+.accordion-toggle {
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s ease;
+}
+.accordion-toggle:hover {
+  background: var(--admin-bg);
+}
+.accordion-toggle:focus {
+  outline: 2px solid var(--admin-primary);
+  outline-offset: -2px;
+}
+.accordion-icon {
+  font-size: 12px;
+  color: var(--admin-text-light);
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+  margin-left: 0.5rem;
+}
+.accordion-toggle[aria-expanded="false"] .accordion-icon {
+  transform: rotate(-90deg);
+}
+.accordion-body {
+  overflow: hidden;
+  transition: max-height 0.3s ease, opacity 0.3s ease;
+  max-height: 5000px;
+  opacity: 1;
+}
+.accordion-body.collapsed {
+  max-height: 0;
+  opacity: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.accordion-body.collapsed .admin-table-wrap,
+.accordion-body.collapsed .add-form {
+  display: none;
 }
