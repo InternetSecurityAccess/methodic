@@ -137,29 +137,25 @@
 
   /**
    * Удаление документа из списка (крестик).
-   * Добавляет ID в скрытое поле, удаление происходит при нажатии "Сохранить".
+   * Сразу удаляет запись из БД и файл с диска.
    */
   function initDeleteDocumentButtons() {
-    var deleteBtns = document.querySelectorAll('.btn-delete-document');
-    var hiddenInput = document.getElementById('delete_document_ids');
-
-    deleteBtns.forEach(function (btn) {
+    document.querySelectorAll('.btn-delete-document').forEach(function (btn) {
       btn.addEventListener('click', function () {
         if (!confirm('Удалить документ?')) return;
         var docId = this.dataset.documentId;
-        var url = this.dataset.url;
-        var fileItem = this.closest('.file-item');
-        if (fileItem) fileItem.remove();
-
-        // Добавить ID в скрытое поле
-        var ids = [];
-        if (hiddenInput && hiddenInput.value) {
-          try { ids = JSON.parse(hiddenInput.value); } catch (e) {}
-        }
-        if (!ids.includes(docId)) {
-          ids.push(docId);
-          hiddenInput.value = JSON.stringify(ids);
-        }
+        var form = document.getElementById('program-form');
+        var action = form ? form.action : '';
+        // action = "/admin/123/edit" → "/admin/123/documents/456/delete"
+        var basePath = action.replace('/edit', '');
+        var deleteUrl = basePath + '/documents/' + docId + '/delete';
+        fetch(deleteUrl, { method: 'POST', credentials: 'same-origin' })
+          .then(function (response) {
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            var fileItem = this.closest('.file-item');
+            if (fileItem) fileItem.remove();
+          }.bind(this))
+          .catch(function () { alert('Не удалось удалить документ.'); });
       });
     });
   }
