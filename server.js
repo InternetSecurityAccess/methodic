@@ -16,7 +16,7 @@ const { prepareIndexData } = require('./controllers/home');
 const { getFileGroups } = require('./controllers/files');
 const { exportCsv } = require('./controllers/export');
 const { index: adminIndex, newForm, create, editForm, update, remove } = require('./controllers/admin');
-const { upload, handleUpload, deleteDocument } = require('./controllers/upload');
+const { upload, handleUpload, deleteDocument, deleteDiskFile } = require('./controllers/upload');
 const { loginForm, login, logout } = require('./controllers/auth');
 const { requireAuth, requireLocal } = require('./middleware/auth');
 const { index: referencesIndex, create: refCreate, update: refUpdate, remove: refRemove, move: refMove, toggle: refToggle } = require('./controllers/references');
@@ -108,6 +108,7 @@ app.post('/admin/:id/edit', requireAuth, requireLocal, update);
 app.post('/admin/:id/delete', requireAuth, requireLocal, remove);
 app.post('/admin/:id/upload', requireAuth, requireLocal, upload, handleUpload);
 app.post('/admin/:id/documents/:documentId/delete', requireAuth, requireLocal, deleteDocument);
+app.post('/admin/internal/delete-file', requireAuth, requireLocal, deleteDiskFile);
 
 // ---------- Справочники ----------
 app.get('/admin/references', requireAuth, requireLocal, referencesIndex);

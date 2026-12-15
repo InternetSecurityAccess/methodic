@@ -48,7 +48,7 @@
             <% opopFiles.forEach((f, idx) => { %>
               <div class="file-item">
                 <a href="<%= f.url %>" target="_blank" rel="noopener noreferrer"><%= f.name %></a>
-                <button type="button" class="btn-remove-file btn-remove-opop" data-field="link_opop" data-idx="<%= idx %>" aria-label="Удалить файл">&times;</button>
+                <button type="button" class="btn-remove-file btn-remove-opop" data-field="link_opop" data-idx="<%= idx %>" data-url="<%= f.url %>" aria-label="Удалить файл">&times;</button>
               </div>
             <% }) %>
           </div>

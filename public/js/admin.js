@@ -162,21 +162,30 @@
 
   /**
    * Удаление файла ОПОП из списка (кнопка ×).
-   * Обновляет скрытое поле link_opop.
+   * Удаляет файл с диска и из JSON.
    */
   function initRemoveOpopButtons() {
     document.querySelectorAll('.btn-remove-opop').forEach(function (btn) {
       btn.addEventListener('click', function () {
         if (!confirm('Удалить файл?')) return;
-        var field = this.dataset.field;
-        var idx = parseInt(this.dataset.idx, 10);
-        var hidden = document.querySelector('input[name="' + field + '"]');
-        if (!hidden) return;
-
-        var files = JSON.parse(hidden.value);
-        files.splice(idx, 1);
-        hidden.value = JSON.stringify(files);
-        this.parentElement.remove();
+        var url = this.dataset.url;
+        var hidden = document.querySelector('input[name="link_opop"]');
+        if (hidden) {
+          // Удаляем файл с диска
+          if (url && url.startsWith('/uploads/')) {
+            var fileName = url.split('/').pop();
+            fetch('/admin/internal/delete-file', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ fileName: fileName }),
+            }).catch(function () {});
+          }
+          var idx = parseInt(this.dataset.idx, 10);
+          var files = JSON.parse(hidden.value);
+          files.splice(idx, 1);
+          hidden.value = JSON.stringify(files);
+          this.parentElement.remove();
+        }
       });
     });
   }

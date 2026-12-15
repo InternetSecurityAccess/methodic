@@ -130,4 +130,20 @@ function deleteDocument(req, res) {
   res.status(204).end();
 }
 
-module.exports = { upload: uploadMiddleware.array('files', 50), handleUpload, deleteDocument };
+/**
+ * POST /admin/internal/delete-file — удаление файла с диска.
+ * Вызывается из клиента при удалении файлов ОПОП.
+ */
+function deleteDiskFile(req, res) {
+  const fileName = req.body && req.body.fileName;
+  if (!fileName) return res.status(400).send('Не указано имя файла');
+  const diskPath = path.join(UPLOAD_DIR, fileName);
+  try {
+    if (fs.existsSync(diskPath)) fs.unlinkSync(diskPath);
+  } catch (e) {
+    console.error('Ошибка удаления файла с диска:', e.message);
+  }
+  res.json({ ok: true });
+}
+
+module.exports = { upload: uploadMiddleware.array('files', 50), handleUpload, deleteDocument, deleteDiskFile };
