@@ -10,26 +10,6 @@
   const closeBtn = document.getElementById('modal-close');
   let allGroups = [];
 
-  // ========== Тема публичной страницы ==========
-
-  function initPublicTheme() {
-    var toggle = document.getElementById('publicThemeToggle');
-    if (!toggle) return;
-    var storageKey = 'methodic-public-theme';
-    var theme = 'light';
-    try { theme = localStorage.getItem(storageKey) || 'light'; } catch (e) {}
-    if (theme === 'dark') {
-      document.body.dataset.theme = 'dark';
-      toggle.textContent = 'Светлая тема';
-    }
-    toggle.addEventListener('click', function () {
-      theme = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
-      document.body.dataset.theme = theme;
-      toggle.textContent = theme === 'dark' ? 'Светлая тема' : 'Темная тема';
-      try { localStorage.setItem(storageKey, theme); } catch (e) {}
-    });
-  }
-
   function escapeHtml(value) {
     return String(value == null ? '' : value).replace(/[&<>\"']/g, function (char) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', "'": '&#39;' }[char];
@@ -210,9 +190,6 @@
       }
     });
   });
-
-  // Инициализация
-  initPublicTheme();
 })();
 
 /**
