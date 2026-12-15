@@ -75,6 +75,7 @@ table th:nth-child(9), table td:nth-child(9) { width: 7.5rem; text-align: center
 .file-item:hover { background: #eef4f9; }
 .no-files { padding: 1.125rem; color: #666; text-align: center; }
 footer { margin-top: 1.25rem; color: #777; font-size: 0.8125em; text-align: center; }
+.footer-row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 
 /* Подсказки на заголовках колонок */
 .th-tip { cursor: help; }
