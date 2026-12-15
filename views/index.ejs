@@ -66,25 +66,39 @@
           </td></tr>
         <% } %>
         <% groups.forEach((group, groupIndex) => { %>
-          <tr class="specialty-group-row">
-            <td class="group-number"><%= groupIndex + 1 %></td>
+          <tr class="specialty-group-row" data-group-key="group-<%= groupIndex %>">
+            <td class="group-number"><span class="group-chevron-row" aria-hidden="true">›</span> <%= groupIndex + 1 %></td>
             <% columns.forEach(c => { %>
               <td class="group-cell <%= c.key === 'name' ? 'group-name' : '' %>">
-                <% if (c.key === 'code') { %><%= group.code || '—' %>
+                <% if (c.key === 'code') { %>
+                  <span class="group-cell-content"><%= group.code || '—' %></span>
+                  <span class="group-chevron-cell" aria-hidden="true">›</span>
                 <% } else if (c.key === 'name') { %>
                   <button type="button" class="group-toggle" data-group-key="group-<%= groupIndex %>" aria-expanded="false" aria-controls="<%= group.rows.map((item, itemIndex) => 'group-' + groupIndex + '-row-' + itemIndex).join(' ') %>">
                     <span class="group-chevron" aria-hidden="true">›</span>
                     <span><%= group.name || 'Без названия' %></span>
                   </button>
-                <% } else if (c.key === 'level') { %><%= group.level || '—' %>
-                <% } else if (c.key === 'duration') { %><%= group.duration || '—' %>
-                <% } else if (c.key === 'form') { %><%= group.form || '—' %>
+                <% } else if (c.key === 'level') { %>
+                  <span class="group-cell-content"><%= group.level || '—' %></span>
+                  <span class="group-chevron-cell" aria-hidden="true">›</span>
+                <% } else if (c.key === 'duration') { %>
+                  <span class="group-cell-content"><%= group.duration || '—' %></span>
+                  <span class="group-chevron-cell" aria-hidden="true">›</span>
+                <% } else if (c.key === 'form') { %>
+                  <span class="group-cell-content"><%= group.form || '—' %></span>
+                  <span class="group-chevron-cell" aria-hidden="true">›</span>
                 <% } %>
               </td>
               <% if (c.key === 'form') { %>
-                <td class="group-years"><%= group.yearCount %> <%= group.yearCount === 1 ? 'год' : (group.yearCount >= 2 && group.yearCount <= 4 ? 'года' : 'лет') %></td>
+                <td class="group-years">
+                  <span class="group-cell-content"><%= group.yearCount %> <%= group.yearCount === 1 ? 'год' : (group.yearCount >= 2 && group.yearCount <= 4 ? 'года' : 'лет') %></span>
+                  <span class="group-chevron-cell" aria-hidden="true">›</span>
+                </td>
               <% } %>
             <% }) %>
+          </tr>
+          <tr class="group-hint-row" data-group-key="group-<%= groupIndex %>">
+            <td colspan="<%= 1 + columns.length + 1 %>" style="text-align:center; padding:.5rem; color:#1a73a8; font-size:.85em; background:#f0f6fa;">Нажмите, чтобы посмотреть</td>
           </tr>
           <% group.rows.forEach((row, rowIndex) => { %>
             <tr class="program-detail-row" id="group-<%= groupIndex %>-row-<%= rowIndex %>" data-group-key="group-<%= groupIndex %>" hidden>
@@ -112,7 +126,10 @@
                   </td>
                 <% } %>
               <% }) %>
-            </tr>
+          </tr>
+          <tr class="group-hint-row" data-group-key="group-<%= groupIndex %>">
+            <td colspan="<%= 1 + columns.length + 1 %>" style="text-align:center; padding:.5rem; color:#1a73a8; font-size:.85em; background:#f0f6fa;">Нажмите, чтобы посмотреть</td>
+          </tr>
           <% }) %>
         <% }) %>
       </tbody>

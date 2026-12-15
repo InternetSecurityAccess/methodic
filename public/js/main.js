@@ -126,31 +126,36 @@
     // Игнорируем клики по кнопкам файлов — они обрабатываются отдельно
     if (e.target.closest('.file-btn')) return;
 
+    // Клик по toggle-кнопке (в ячейке "Наименование")
     const toggle = e.target.closest('.group-toggle');
     if (toggle) {
       const groupId = toggle.dataset.groupKey;
       const detailRows = document.querySelectorAll('.program-detail-row[data-group-key="' + groupId + '"]');
+      const hintRow = document.querySelector('.group-hint-row[data-group-key="' + groupId + '"]');
       const expanded = toggle.getAttribute('aria-expanded') === 'true';
       toggle.setAttribute('aria-expanded', String(!expanded));
       detailRows.forEach(row => { row.hidden = expanded; });
       const groupRow = toggle.closest('.specialty-group-row');
       if (groupRow) groupRow.classList.toggle('is-expanded', !expanded);
+      if (hintRow) hintRow.hidden = !expanded;
       return;
     }
 
-    // Клик по всей строке группы
+    // Клик по всей строке группы (кроме toggle-кнопки)
     const groupRow = e.target.closest('.specialty-group-row');
     if (!groupRow) return;
 
-    const groupKey = groupRow.querySelector('.group-toggle')?.dataset.groupKey;
-    if (!groupKey) return;
-
-    const detailRows = document.querySelectorAll('.program-detail-row[data-group-key="' + groupKey + '"]');
     const toggleEl = groupRow.querySelector('.group-toggle');
-    const expanded = toggleEl?.getAttribute('aria-expanded') === 'true';
-    toggleEl?.setAttribute('aria-expanded', String(!expanded));
+    if (!toggleEl) return;
+
+    const groupKey = toggleEl.dataset.groupKey;
+    const detailRows = document.querySelectorAll('.program-detail-row[data-group-key="' + groupKey + '"]');
+    const hintRow = document.querySelector('.group-hint-row[data-group-key="' + groupKey + '"]');
+    const expanded = toggleEl.getAttribute('aria-expanded') === 'true';
+    toggleEl.setAttribute('aria-expanded', String(!expanded));
     detailRows.forEach(row => { row.hidden = expanded; });
     groupRow.classList.toggle('is-expanded', !expanded);
+    if (hintRow) hintRow.hidden = !expanded;
   });
 
   // Фильтры по колонкам: применяются сразу при выборе значения
