@@ -131,10 +131,10 @@
       .catch(() => { body.innerHTML = '<div class="no-files">Ошибка загрузки</div>'; });
   });
 
-  closeBtn.addEventListener('click', () => overlay.classList.remove('open'));
-  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('open'); });
+  if (closeBtn) closeBtn.addEventListener('click', () => overlay.classList.remove('open'));
+  if (overlay) overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('open'); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') overlay.classList.remove('open'); });
-  filter.addEventListener('input', () => renderList(filter.value));
+  if (filter) filter.addEventListener('input', () => renderList(filter.value));
 
   // Раскрытие специальности: клик по строке группы или по кнопке-чеджеру.
   document.addEventListener('click', function (e) {
