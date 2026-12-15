@@ -87,14 +87,9 @@
     if (btn.dataset.opopFiles) {
       let files = [];
       try { files = JSON.parse(btn.dataset.opopFiles); } catch (e) {}
-      const prefix = btn.dataset.opopPrefix || '';
-      const normFiles = files.map((f, i) => {
-        const label = i === 0 ? prefix : prefix + '_' + f.name;
-        return { ...f, name: label };
-      });
       const groups = [{
         title: 'ОПОП',
-        subs: [{ title: null, items: normFiles }],
+        subs: [{ title: null, items: files }],
       }];
       open(groups, rowTitle || 'ОПОП');
       return;

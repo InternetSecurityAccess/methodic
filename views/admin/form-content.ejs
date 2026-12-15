@@ -10,6 +10,8 @@
 <% } %>
 
 <form method="POST" action="<%= action %>" class="admin-form" id="program-form" data-upload-url="<%= isEdit ? '/admin/' + row.id + '/upload' : '' %>">
+  <input type="hidden" name="delete_document_ids" id="delete_document_ids" value="[]">
+
   <fieldset>
     <legend>Специальность</legend>
     <div class="form-grid">
@@ -47,7 +49,7 @@
             <% opopFiles.forEach((f, idx) => { %>
               <div class="file-item">
                 <a href="<%= f.url %>" target="_blank" rel="noopener noreferrer"><%= f.name %></a>
-                <button type="button" class="btn-remove-file" data-field="link_opop" data-idx="<%= idx %>">&times;</button>
+                <button type="button" class="btn-remove-file btn-remove-opop" data-field="link_opop" data-idx="<%= idx %>" aria-label="Удалить файл">&times;</button>
               </div>
             <% }) %>
           </div>
@@ -75,7 +77,7 @@
                 <% files.forEach(file => { %>
                   <div class="file-item">
                     <a href="<%= file.url %>" target="_blank" rel="noopener noreferrer"><%= file.name %></a>
-                    <button type="button" class="btn-remove-file btn-delete-document" data-delete-url="/admin/<%= row.id %>/documents/<%= file.id %>/delete" aria-label="Удалить документ">Удалить</button>
+                    <button type="button" class="btn-remove-file btn-delete-document" data-document-id="<%= file.id %>" data-url="<%= file.url %>" aria-label="Удалить документ">&times;</button>
                   </div>
                 <% }) %>
               </div>

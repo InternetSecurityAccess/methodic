@@ -13,6 +13,22 @@ const { columns, FILTERABLE } = require('../utils/links');
 const { safeParse, buildWhere, buildJoinWhere, collectAllOptions } = require('../utils/helpers');
 
 const VIEWS_DIR = path.join(__dirname, '..', 'views');
+const UPLOAD_DIR = path.join(__dirname, '..', 'public', 'uploads');
+
+/**
+ * Удалить файл с диска.
+ * @param {string} url
+ */
+function deleteFileFromDisk(url) {
+  if (!url || !String(url).startsWith('/uploads/')) return;
+  const fileName = path.basename(url);
+  const diskPath = path.join(UPLOAD_DIR, fileName);
+  try {
+    if (fs.existsSync(diskPath)) fs.unlinkSync(diskPath);
+  } catch (e) {
+    console.error('Ошибка удаления файла с диска:', e.message);
+  }
+}
 
 /**
  * Рендер страницы админки с layout.
@@ -171,6 +187,22 @@ function editForm(req, res) {
 function update(req, res) {
   const row = db.prepare('SELECT * FROM programs WHERE id = ?').get(req.params.id);
   if (!row) return res.status(404).send('Запись не найдена');
+
+  // Удаление документов (после нажатия "Сохранить")
+  const deleteIdsStr = req.body.delete_document_ids || '[]';
+  let deleteIds = [];
+  try { deleteIds = JSON.parse(deleteIdsStr); } catch (e) {}
+  if (Array.isArray(deleteIds) && deleteIds.length) {
+    const deleteStmt = db.prepare('DELETE FROM program_documents WHERE id = ? AND program_id = ?');
+    const selectStmt = db.prepare('SELECT url FROM program_documents WHERE id = ? AND program_id = ?');
+    for (const docId of deleteIds) {
+      const doc = selectStmt.get(docId, row.id);
+      if (doc) {
+        deleteFileFromDisk(doc.url);
+        deleteStmt.run(docId, row.id);
+      }
+    }
+  }
 
   const { specialty_id, year, profile, name } = req.body;
 

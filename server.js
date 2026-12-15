@@ -107,7 +107,6 @@ app.get('/admin/:id/edit', requireAuth, requireLocal, editForm);
 app.post('/admin/:id/edit', requireAuth, requireLocal, update);
 app.post('/admin/:id/delete', requireAuth, requireLocal, remove);
 app.post('/admin/:id/upload', requireAuth, requireLocal, upload, handleUpload);
-app.post('/admin/:id/documents/:documentId/delete', requireAuth, requireLocal, deleteDocument);
 
 // ---------- Справочники ----------
 app.get('/admin/references', requireAuth, requireLocal, referencesIndex);

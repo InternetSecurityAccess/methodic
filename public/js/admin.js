@@ -136,18 +136,60 @@
   // ========== Управление файлами ==========
 
   /**
-   * Удаление файла из списка (кнопка ×).
+   * Удаление документа из списка (крестик).
+   * Добавляет ID в скрытое поле, удаление происходит при нажатии "Сохранить".
    */
-  function initRemoveFileButtons() {
-    document.querySelectorAll('.btn-delete-document').forEach(function (btn) {
+  function initDeleteDocumentButtons() {
+    var deleteBtns = document.querySelectorAll('.btn-delete-document');
+    var hiddenInput = document.getElementById('delete_document_ids');
+
+    deleteBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         if (!confirm('Удалить документ?')) return;
-        fetch(this.dataset.deleteUrl, { method: 'POST', credentials: 'same-origin' })
-          .then(function (response) { if (!response.ok) throw new Error('HTTP ' + response.status); window.location.reload(); })
-          .catch(function () { alert('Не удалось удалить документ.'); });
+        var docId = this.dataset.documentId;
+        var url = this.dataset.url;
+        var fileItem = this.closest('.file-item');
+        if (fileItem) fileItem.remove();
+
+        // Добавить ID в скрытое поле
+        var ids = [];
+        if (hiddenInput && hiddenInput.value) {
+          try { ids = JSON.parse(hiddenInput.value); } catch (e) {}
+        }
+        if (!ids.includes(docId)) {
+          ids.push(docId);
+          hiddenInput.value = JSON.stringify(ids);
+        }
       });
     });
-    document.querySelectorAll('.btn-remove-file:not(.btn-delete-document)').forEach(function (btn) {
+  }
+
+  /**
+   * Удаление файла ОПОП из списка (кнопка ×).
+   * Обновляет скрытое поле link_opop.
+   */
+  function initRemoveOpopButtons() {
+    document.querySelectorAll('.btn-remove-opop').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (!confirm('Удалить файл?')) return;
+        var field = this.dataset.field;
+        var idx = parseInt(this.dataset.idx, 10);
+        var hidden = document.querySelector('input[name="' + field + '"]');
+        if (!hidden) return;
+
+        var files = JSON.parse(hidden.value);
+        files.splice(idx, 1);
+        hidden.value = JSON.stringify(files);
+        this.parentElement.remove();
+      });
+    });
+  }
+
+  /**
+   * Удаление файла из списка (старый стиль, для обратной совместимости).
+   */
+  function initRemoveFileButtons() {
+    document.querySelectorAll('.btn-remove-file:not(.btn-delete-document):not(.btn-remove-opop)').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var field = this.dataset.field;
         var idx = parseInt(this.dataset.idx, 10);
@@ -302,6 +344,8 @@
     initTheme();
     initSearch();
     initDeleteForms();
+    initDeleteDocumentButtons();
+    initRemoveOpopButtons();
     initRemoveFileButtons();
     initUploadButtons();
     initAutoFill();
