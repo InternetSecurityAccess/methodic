@@ -32,7 +32,10 @@ const SPECIALTY_FILTERABLE = ['code', 'name'];
 /** Поля, которые хранятся в reference_values → specialties (нужен JOIN). */
 const JOIN_FILTERABLE = ['level', 'duration', 'form'];
 
+/** Текстовый поиск по JSON/связанным таблицам. */
+const TEXT_SEARCHABLE = ['opop_doc', 'documents'];
+
 /** Фильтруемые поля — включаются в URL при переключении фильтров. */
-const FILTERABLE = [...DIRECT_FILTERABLE, ...SPECIALTY_FILTERABLE, ...JOIN_FILTERABLE];
+const FILTERABLE = [...DIRECT_FILTERABLE, ...SPECIALTY_FILTERABLE, ...JOIN_FILTERABLE, ...TEXT_SEARCHABLE];
 
 module.exports = { columns, FILTERABLE, DIRECT_FILTERABLE, SPECIALTY_FILTERABLE, JOIN_FILTERABLE };

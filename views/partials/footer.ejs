@@ -1,7 +1,10 @@
 <footer>
   <div class="footer-row">
     <span>Информация о реализуемых образовательных программах · приказ Рособрнадзора № 1493</span>
-    <a class="export-link" href="<%= exportUrl %>" download>Скачать таблицу (Excel)</a>
+    <div class="footer-actions">
+      <a class="export-link" href="<%= exportUrl %>" download>Скачать таблицу (Excel)</a>
+      <button type="button" class="theme-toggle-public" id="publicThemeToggle" aria-label="Включить тёмную тему">Темная тема</button>
+    </div>
   </div>
 </footer>
 <script src="/js/main.js?v=2?v=23"></script>

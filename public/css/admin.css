@@ -36,6 +36,58 @@
   color: var(--admin-sidebar-text);
   padding: 1rem;
   flex-shrink: 0;
+  transition: width 0.3s ease;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-sidebar.collapsed {
+  width: 56px;
+}
+
+.admin-sidebar.collapsed .admin-logo,
+.admin-sidebar.collapsed .theme-toggle,
+.admin-sidebar.collapsed .nav-link span,
+.admin-sidebar.collapsed .logout-form {
+  display: none;
+}
+
+.admin-sidebar.collapsed nav {
+  align-items: center;
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.sidebar-toggle {
+  background: none;
+  border: none;
+  color: var(--admin-sidebar-text);
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 4px;
+  font-size: 1.25rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.sidebar-toggle:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.toggle-icon {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.admin-sidebar.collapsed .toggle-icon {
+  transform: rotate(180deg);
 }
 
 .admin-logo {

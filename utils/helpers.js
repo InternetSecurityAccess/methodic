@@ -83,11 +83,12 @@ function buildTextSearchWhere(query) {
     const v = String(query[f] || '').trim();
     if (v) {
       if (f === 'opop_doc') {
-        conds.push(`UPPER(COALESCE(${f}, '')) LIKE UPPER(?)`);
+        // column name in programs table is link_opop
+        conds.push(`UPPER(COALESCE(link_opop, '')) LIKE UPPER(?)`);
         params.push('%' + v + '%');
       } else if (f === 'documents') {
         // documents — ищем в program_documents через EXISTS
-        // (добавляется отдельно в buildWhere)
+        // (добавляется отдельно в buildDocumentsWhere)
       }
     }
   }

@@ -8,8 +8,13 @@
 </head>
 <body class="admin-body">
   <div class="admin-layout">
-    <aside class="admin-sidebar">
-      <a href="/admin" class="admin-logo">Methodic Admin</a>
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="sidebar-header">
+        <a href="/admin" class="admin-logo">Methodic Admin</a>
+        <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Свернуть боковую панель" aria-expanded="false">
+          <span class="toggle-icon">‹</span>
+        </button>
+      </div>
       <button type="button" class="theme-toggle" id="adminThemeToggle" aria-label="Включить тёмную тему" aria-pressed="false">Тёмная тема</button>
       <nav>
         <a href="/admin" class="nav-link<%= currentPath === '/admin' ? ' active' : '' %>">Программы</a>
@@ -25,6 +30,6 @@
       <%- content %>
     </main>
   </div>
-  <script src="/js/admin.js?v=9" defer></script>
+  <script src="/js/admin.js?v=10" defer></script>
 </body>
 </html>

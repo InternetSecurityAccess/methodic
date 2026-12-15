@@ -28,6 +28,30 @@
     }
   }
 
+  // ========== Сворачивание боковой панели ==========
+
+  function initSidebarToggle() {
+    var sidebar = document.getElementById('adminSidebar');
+    var toggle = document.getElementById('sidebarToggle');
+    if (!sidebar || !toggle) return;
+
+    var storageKey = 'methodic-sidebar-collapsed';
+    var collapsed = false;
+    try { collapsed = localStorage.getItem(storageKey) === 'true'; } catch (e) {}
+
+    if (collapsed) {
+      sidebar.classList.add('collapsed');
+      toggle.setAttribute('aria-expanded', 'true');
+    }
+
+    toggle.addEventListener('click', function () {
+      collapsed = !collapsed;
+      sidebar.classList.toggle('collapsed', collapsed);
+      toggle.setAttribute('aria-expanded', String(collapsed));
+      try { localStorage.setItem(storageKey, String(collapsed)); } catch (e) {}
+    });
+  }
+
   // ========== Поиск по таблице ==========
 
   /**
@@ -347,6 +371,7 @@
 
   function init() {
     initTheme();
+    initSidebarToggle();
     initSearch();
     initDeleteForms();
     initDeleteDocumentButtons();
