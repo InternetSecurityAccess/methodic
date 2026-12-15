@@ -19,7 +19,7 @@ const { index: adminIndex, newForm, create, editForm, update, remove } = require
 const { upload, handleUpload, deleteDocument } = require('./controllers/upload');
 const { loginForm, login, logout } = require('./controllers/auth');
 const { requireAuth } = require('./middleware/auth');
-const { index: referencesIndex, create: refCreate, update: refUpdate, remove: refRemove, move: refMove } = require('./controllers/references');
+const { index: referencesIndex, create: refCreate, update: refUpdate, remove: refRemove, move: refMove, toggle: refToggle } = require('./controllers/references');
 const { index: specialtiesIndex, create: specCreate, update: specUpdate, remove: specRemove, move: specMove } = require('./controllers/specialties');
 
 config.validateConfig();
@@ -143,6 +143,7 @@ app.post('/admin/references', requireAuth, refCreate);
 app.post('/admin/references/:id/edit', requireAuth, refUpdate);
 app.post('/admin/references/:id/delete', requireAuth, refRemove);
 app.post('/admin/references/:id/move', requireAuth, refMove);
+app.post('/admin/references/:id/toggle', requireAuth, refToggle);
 
 app.get('/admin/specialties', requireAuth, specialtiesIndex);
 app.post('/admin/specialties', requireAuth, specCreate);
