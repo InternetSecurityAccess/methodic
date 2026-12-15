@@ -25,6 +25,40 @@ function generateFilename(originalname) {
 }
 
 /**
+ * Безопасное получение оригинального имени файла.
+ * На Windows multer может вернуть Buffer или строку с неверной кодировкой.
+ * Обработка: Buffer (UTF-8), строка-мошибейдж (UTF-8 байты как Latin-1).
+ * @param {string|Buffer} name
+ * @returns {string}
+ */
+function safeOriginalName(name) {
+  // 1. Buffer → декодируем как UTF-8
+  if (Buffer.isBuffer(name)) {
+    return name.toString('utf8');
+  }
+
+  // 2. Строка — проверяем на мошибейдж
+  // Паттерн: Ñ, Ð, Â, ¤ — характерные символы для UTF-8 байтов 0x80-0xFF,
+  // интерпретированных как Latin-1 / Windows-1251
+  if (typeof name !== 'string') return String(name);
+
+  // Быстрый чек: если нет характерных символов мошибейджа — возвращаем как есть
+  if (!/[ÑÐÂ¤]/.test(name)) return name;
+
+  // Декодируем: Latin-1 → байты → UTF-8
+  try {
+    const bytes = Buffer.from(name, 'latin1');
+    const decoded = bytes.toString('utf8');
+    // Если после декодирования появилась кириллица — возвращаем
+    if (/[\u0400-\u04FF]/.test(decoded)) return decoded;
+  } catch (e) {
+    // Если декодирование не удалось — возвращаем исходную строку
+  }
+
+  return name;
+}
+
+/**
  * Конфигурация multer для загрузки файлов.
  */
 const storage = multer.diskStorage({
@@ -38,7 +72,7 @@ const uploadMiddleware = multer({
   storage,
   limits: { fileSize: 50 * 1024 * 1024 }, // 50 MB
   fileFilter: (req, file, cb) => {
-    const ext = path.extname(file.originalname).toLowerCase();
+    const ext = path.extname(safeOriginalName(file.originalname)).toLowerCase();
     if (!ALLOWED_EXTENSIONS.has(ext)) {
       return cb(new Error('Недопустимый тип файла'));
     }
@@ -57,7 +91,7 @@ function handleUpload(req, res) {
   if (!row) return res.status(404).send('Запись не найдена');
 
   const uploaded = (req.files && Array.isArray(req.files) ? req.files : []).map(file => ({
-    name: file.originalname,
+    name: safeOriginalName(file.originalname),
     url: `/uploads/${file.filename}`,
   }));
   if (!uploaded.length) return res.status(400).send('Файлы не выбраны');

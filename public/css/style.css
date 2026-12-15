@@ -109,8 +109,9 @@ footer { margin-top: 1.25rem; color: #777; font-size: 0.8125em; text-align: cent
 }
 
 /* Сгруппированный каталог: специальность раскрывается на годы и профили. */
-.specialty-group-row { background: #edf3f7; }
+.specialty-group-row { background: #edf3f7; cursor: pointer; user-select: none; }
 .specialty-group-row td { border-top: 2px solid #c8d5df; border-bottom-color: #c8d5df; vertical-align: middle; }
+.specialty-group-row:hover { background: #e0eaf2; }
 .specialty-group-row.is-expanded td { border-bottom-color: #9fb6c7; }
 .group-number { color: #647482; font-weight: bold; text-align: center !important; }
 .group-cell { font-weight: 600; }

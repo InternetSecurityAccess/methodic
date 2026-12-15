@@ -121,17 +121,36 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') overlay.classList.remove('open'); });
   filter.addEventListener('input', () => renderList(filter.value));
 
-  // Раскрытие специальности: все годы и профили показываются внутри группы.
+  // Раскрытие специальности: клик по строке группы или по кнопке-чеджеру.
   document.addEventListener('click', function (e) {
+    // Игнорируем клики по кнопкам файлов — они обрабатываются отдельно
+    if (e.target.closest('.file-btn')) return;
+
     const toggle = e.target.closest('.group-toggle');
-    if (!toggle) return;
-    const groupId = toggle.dataset.groupKey;
-    const detailRows = document.querySelectorAll('.program-detail-row[data-group-key="' + groupId + '"]');
-    const expanded = toggle.getAttribute('aria-expanded') === 'true';
-    toggle.setAttribute('aria-expanded', String(!expanded));
+    if (toggle) {
+      const groupId = toggle.dataset.groupKey;
+      const detailRows = document.querySelectorAll('.program-detail-row[data-group-key="' + groupId + '"]');
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      detailRows.forEach(row => { row.hidden = expanded; });
+      const groupRow = toggle.closest('.specialty-group-row');
+      if (groupRow) groupRow.classList.toggle('is-expanded', !expanded);
+      return;
+    }
+
+    // Клик по всей строке группы
+    const groupRow = e.target.closest('.specialty-group-row');
+    if (!groupRow) return;
+
+    const groupKey = groupRow.querySelector('.group-toggle')?.dataset.groupKey;
+    if (!groupKey) return;
+
+    const detailRows = document.querySelectorAll('.program-detail-row[data-group-key="' + groupKey + '"]');
+    const toggleEl = groupRow.querySelector('.group-toggle');
+    const expanded = toggleEl?.getAttribute('aria-expanded') === 'true';
+    toggleEl?.setAttribute('aria-expanded', String(!expanded));
     detailRows.forEach(row => { row.hidden = expanded; });
-    const groupRow = toggle.closest('.specialty-group-row');
-    if (groupRow) groupRow.classList.toggle('is-expanded', !expanded);
+    groupRow.classList.toggle('is-expanded', !expanded);
   });
 
   // Фильтры по колонкам: применяются сразу при выборе значения
