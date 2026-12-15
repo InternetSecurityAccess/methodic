@@ -60,10 +60,11 @@
 
       <div class="file-group document-categories-group">
         <label>Документы по категориям</label>
-        <% if (!documentCategories.length) { %>
-          <p class="form-hint">Сначала добавьте категории в разделе «Справочники».</p>
+        <% const activeCategories = documentCategories.filter(c => c.is_active); %>
+        <% if (!activeCategories.length) { %>
+          <p class="form-hint">Нет активных категорий. <a href="/admin/references">Активируйте или создайте категории</a> в разделе «Справочники».</p>
         <% } %>
-        <% documentCategories.forEach(category => { const files = documentFiles.filter(file => file.category_id === category.id); %>
+        <% activeCategories.forEach(category => { const files = documentFiles.filter(file => file.category_id === category.id); %>
           <section class="document-category-upload">
             <div class="document-category-heading">
               <strong><%= category.value %></strong>

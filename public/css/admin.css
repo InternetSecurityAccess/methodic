@@ -717,3 +717,24 @@ legend {
 .document-category-upload .file-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .document-category-upload .btn-remove-file { border: 0; background: transparent; color: var(--admin-danger, #b42318); cursor: pointer; padding: 4px 8px; }
 @media (max-width: 640px) { .document-category-heading { align-items: flex-start; flex-direction: column; gap: 4px; } }
+
+/* Бейдж статуса категории */
+.status-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.status-active {
+  background: var(--admin-success-bg, #f0fdf4);
+  color: var(--admin-success, #16a34a);
+}
+.status-inactive {
+  background: #fef2f2;
+  color: var(--admin-danger, #dc2626);
+}
+.admin-body[data-theme="dark"] .status-inactive {
+  background: #3b1f26;
+}

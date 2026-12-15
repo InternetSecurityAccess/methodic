@@ -12,6 +12,10 @@
           <tr>
             <th class="col-number">№</th>
             <th>Значение</th>
+            <% if (type === 'document_category') { %>
+              <th>Статус</th>
+              <th>Документы</th>
+            <% } %>
             <th class="col-actions">Действия</th>
           </tr>
         </thead>
@@ -26,8 +30,25 @@
                   <button type="submit" class="btn btn-primary btn-sm">Сохранить</button>
                 </form>
               </td>
+              <% if (type === 'document_category') { %>
+                <td>
+                  <% if (item.is_active) { %>
+                    <span class="status-badge status-active">Активна</span>
+                  <% } else { %>
+                    <span class="status-badge status-inactive">Неактивна</span>
+                  <% } %>
+                </td>
+                <td class="cell-muted"><%= item.doc_count || 0 %></td>
+              <% } %>
               <td>
                 <div class="row-actions table-actions">
+                  <% if (type === 'document_category') { %>
+                    <form method="POST" action="/admin/references/<%= item.id %>/toggle" class="inline-form" data-confirm="<%= item.is_active ? 'Деактивировать категорию? Существующие документы сохранятся, но скроются на публичной странице.' : 'Активировать категорию?' %>">
+                      <button type="submit" class="btn btn-sm <%= item.is_active ? 'btn-secondary' : 'btn-primary' %>" title="<%= item.is_active ? 'Деактивировать' : 'Активировать' %>">
+                        <%= item.is_active ? 'Выкл' : 'Вкл' %>
+                      </button>
+                    </form>
+                  <% } %>
                   <% if (i > 0) { %>
                     <form method="POST" action="/admin/references/<%= item.id %>/move" style="display:inline">
                       <input type="hidden" name="direction" value="up">
