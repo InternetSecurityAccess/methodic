@@ -43,7 +43,19 @@ function isPrivateIp(ip) {
 }
 
 /**
- * Middleware: разрешить доступ только с частных IPv4-сетей.
+ * Проверка: есть ли IP в белом списке.
+ * @param {string} ip
+ * @returns {boolean}
+ */
+function isAllowedIp(ip) {
+  const allowed = process.env.ALLOWED_IPS;
+  if (!allowed) return false;
+  const list = allowed.split(',').map(s => s.trim()).filter(Boolean);
+  return list.includes(ip);
+}
+
+/**
+ * Middleware: разрешить доступ с частных IPv4-сетей или из белого списка.
  * Внешние IP получают 404.
  * @param {import('express').Request} req
  * @param {import('express').Response} res
@@ -52,9 +64,17 @@ function isPrivateIp(ip) {
  */
 function requireLocal(req, res, next) {
   const ip = getClientIp(req);
+
+  // Белый список имеет приоритет
+  if (isAllowedIp(ip)) {
+    return next();
+  }
+
+  // Иначе — только частные IPv4-сети
   if (isPrivateIp(ip)) {
     return next();
   }
+
   console.log('[requireLocal] Блокировка доступа с IP:', ip);
   return res.status(404).send('Страница не найдена');
 }
