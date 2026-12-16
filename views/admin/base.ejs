@@ -20,6 +20,7 @@
         <a href="/admin" class="nav-link<%= currentPath === '/admin' ? ' active' : '' %>">Программы</a>
         <a href="/admin/specialties" class="nav-link<%= currentPath === '/admin/specialties' ? ' active' : '' %>">Специальности</a>
         <a href="/admin/references" class="nav-link<%= currentPath === '/admin/references' ? ' active' : '' %>">Справочники</a>
+        <a href="/constructor" class="nav-link<%= currentPath.startsWith('/constructor') ? ' active' : '' %>">Конструктор</a>
         <a href="/" class="nav-link" target="_blank">Публичная страница</a>
         <form method="POST" action="/admin/logout" class="logout-form">
           <button type="submit" class="nav-link logout-btn">Выйти</button>

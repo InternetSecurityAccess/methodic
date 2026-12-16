@@ -1,0 +1,55 @@
+<div class="constructor-page">
+  <h2>Создание нового проекта</h2>
+
+  <form action="/constructor" method="post" class="form-horizontal">
+    <% if (error) { %>
+      <div class="alert alert-error"><%= error %></div>
+    <% } %>
+
+    <div class="form-group">
+      <label for="name">Название проекта *</label>
+      <input type="text" id="name" name="name" value="<%= name %>" required>
+      <small>Уникальное имя для вашего проекта</small>
+    </div>
+
+    <div class="form-group">
+      <label for="description">Описание</label>
+      <textarea id="description" name="description" rows="3"><%= description %></textarea>
+      <small>Необязательное поле</small>
+    </div>
+
+    <div class="form-group">
+      <label>База данных</label>
+      <div class="radio-group">
+        <label>
+          <input type="radio" name="dbChoice" value="new" <%= dbChoice === 'new' ? 'checked' : '' %> onchange="toggleDbChoice()">
+          Создать новую базу данных
+        </label>
+        <label>
+          <input type="radio" name="dbChoice" value="existing" <%= dbChoice === 'existing' ? 'checked' : '' %> onchange="toggleDbChoice()">
+          Использовать существующую базу данных
+        </label>
+      </div>
+      <small>Выберите, где будут храниться данные проекта</small>
+    </div>
+
+    <div class="form-group" id="existingDbGroup" style="display: <%= dbChoice === 'existing' ? 'block' : 'none' %>;">
+      <label for="existingDb">Путь к базе данных</label>
+      <input type="text" id="existingDb" name="existingDb" value="<%= existingDb || '' %>">
+      <small>Например: data/data.db</small>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Создать проект</button>
+      <a href="/constructor" class="btn btn-secondary">Отмена</a>
+    </div>
+  </form>
+</div>
+
+<script>
+function toggleDbChoice() {
+  const radio = document.querySelector('input[name="dbChoice"]:checked');
+  const group = document.getElementById('existingDbGroup');
+  group.style.display = radio.value === 'existing' ? 'block' : 'none';
+}
+</script>

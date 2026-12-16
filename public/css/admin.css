@@ -831,3 +831,216 @@ legend {
 .accordion-body.collapsed .add-form {
   display: none;
 }
+
+/* ============================================
+   Constructor styles
+   ============================================ */
+
+.constructor-page {
+  max-width: 1200px;
+}
+
+.constructor-page h2 {
+  margin: 0 0 1.5rem;
+  font-size: 1.5rem;
+  color: var(--admin-text);
+}
+
+/* Column rows in new-table form */
+.column-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  padding: 0.75rem;
+  background: #f8f9fa;
+  border-radius: 6px;
+  border: 1px solid var(--admin-border);
+}
+
+.column-inputs {
+  display: flex;
+  gap: 0.5rem;
+  flex: 1;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.column-inputs input,
+.column-inputs select {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--admin-border);
+  border-radius: 4px;
+  font-size: 0.85rem;
+  min-width: 120px;
+}
+
+.column-inputs input:focus,
+.column-inputs select:focus {
+  outline: none;
+  border-color: var(--admin-primary);
+  box-shadow: 0 0 0 2px rgba(37,99,235,0.1);
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* Filters panel */
+.filters-panel {
+  background: #f8f9fa;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.filters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.filter-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.filter-item label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--admin-text-light);
+}
+
+.filter-item input {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--admin-border);
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+.filter-item input:focus {
+  outline: none;
+  border-color: var(--admin-primary);
+  box-shadow: 0 0 0 2px rgba(37,99,235,0.1);
+}
+
+.filter-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.filter-actions input {
+  flex: 1;
+  min-width: 200px;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--admin-border);
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+/* Radio group */
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.radio-group label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+/* Small helper text */
+.form-group small {
+  font-size: 0.8rem;
+  color: var(--admin-text-light);
+}
+
+/* Horizontal form */
+.form-horizontal .form-group {
+  margin-bottom: 1rem;
+}
+
+.form-horizontal .form-group label {
+  font-weight: 500;
+  color: var(--admin-text);
+  margin-bottom: 0.25rem;
+  display: block;
+}
+
+.form-horizontal .form-group input,
+.form-horizontal .form-group select,
+.form-horizontal .form-group textarea {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--admin-border);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  box-sizing: border-box;
+}
+
+.form-horizontal .form-group input:focus,
+.form-horizontal .form-group select:focus,
+.form-horizontal .form-group textarea:focus {
+  outline: none;
+  border-color: var(--admin-primary);
+  box-shadow: 0 0 0 2px rgba(37,99,235,0.1);
+}
+
+/* Dark theme for constructor */
+.admin-body[data-theme="dark"] .column-row {
+  background: #273449;
+  border-color: var(--admin-border);
+}
+
+.admin-body[data-theme="dark"] .filters-panel {
+  background: #1f2937;
+}
+
+.admin-body[data-theme="dark"] .filter-item input,
+.admin-body[data-theme="dark"] .filter-actions input {
+  background: var(--admin-white);
+  color: var(--admin-text);
+}
+
+.admin-body[data-theme="dark"] .form-horizontal .form-group input,
+.admin-body[data-theme="dark"] .form-horizontal .form-group select,
+.admin-body[data-theme="dark"] .form-horizontal .form-group textarea {
+  background: var(--admin-white);
+  color: var(--admin-text);
+}
+
+.admin-body[data-theme="dark"] .column-inputs input,
+.admin-body[data-theme="dark"] .column-inputs select {
+  background: var(--admin-white);
+  color: var(--admin-text);
+}
+
+@media (max-width: 760px) {
+  .column-inputs {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .filters-grid {
+    grid-template-columns: 1fr;
+  }
+  .filter-actions {
+    flex-direction: column;
+  }
+  .filter-actions input {
+    min-width: auto;
+    width: 100%;
+  }
+}

@@ -23,6 +23,8 @@ const { loginForm, login, logout } = require('./controllers/auth');
 const { requireAuth, requireLocal } = require('./middleware/auth');
 const { index: referencesIndex, create: refCreate, update: refUpdate, remove: refRemove, move: refMove, toggle: refToggle } = require('./controllers/references');
 const { index: specialtiesIndex, create: specCreate, update: specUpdate, remove: specRemove, move: specMove } = require('./controllers/specialties');
+const { index: constructorIndex, newProject, createProject, projectTables, newTable, createTable, deleteProject } = require('./controllers/constructor');
+const { viewTable, newRecord, createRecord, editRecord, updateRecord, deleteRecord, exportCsv: constructorExport } = require('./controllers/constructor-data');
 
 config.validateConfig();
 const PORT = config.PORT;
@@ -129,6 +131,23 @@ app.post('/admin/specialties', requireAuth, requireLocal, specCreate);
 app.post('/admin/specialties/:id/edit', requireAuth, requireLocal, specUpdate);
 app.post('/admin/specialties/:id/delete', requireAuth, requireLocal, specRemove);
 app.post('/admin/specialties/:id/move', requireAuth, requireLocal, specMove);
+
+// ---------- Конструктор таблиц ----------
+app.get('/constructor', requireAuth, requireLocal, constructorIndex);
+app.get('/constructor/new', requireAuth, requireLocal, newProject);
+app.post('/constructor', requireAuth, requireLocal, createProject);
+app.get('/constructor/:id/tables', requireAuth, requireLocal, projectTables);
+app.get('/constructor/:id/new-table', requireAuth, requireLocal, newTable);
+app.post('/constructor/:id/tables', requireAuth, requireLocal, createTable);
+app.post('/constructor/:id/delete', requireAuth, requireLocal, deleteProject);
+
+app.get('/constructor/:projectId/table/:tableName', requireAuth, requireLocal, viewTable);
+app.get('/constructor/:projectId/table/:tableName/new', requireAuth, requireLocal, newRecord);
+app.post('/constructor/:projectId/table/:tableName', requireAuth, requireLocal, createRecord);
+app.get('/constructor/:projectId/table/:tableName/:id/edit', requireAuth, requireLocal, editRecord);
+app.post('/constructor/:projectId/table/:tableName/:id/edit', requireAuth, requireLocal, updateRecord);
+app.post('/constructor/:projectId/table/:tableName/:id/delete', requireAuth, requireLocal, deleteRecord);
+app.get('/constructor/:projectId/table/:tableName/export', requireAuth, requireLocal, constructorExport);
 
 // ---------- 404 ----------
 app.use((req, res) => res.status(404).send('Страница не найдена'));

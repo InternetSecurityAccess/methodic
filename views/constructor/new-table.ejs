@@ -1,0 +1,132 @@
+<div class="constructor-page">
+  <div class="breadcrumb">
+    <a href="/constructor">Проекты</a> / 
+    <a href="/constructor/<%= project.id %>/tables"><%= project.name %></a> / 
+    <strong>Новая таблица</strong>
+  </div>
+
+  <h2>Создание таблицы</h2>
+
+  <form action="/constructor/<%= project.id %>/tables" method="post" class="form-horizontal">
+    <% if (error) { %>
+      <div class="alert alert-error"><%= error %></div>
+    <% } %>
+
+    <div class="form-group">
+      <label for="tableName">Название таблицы *</label>
+      <input type="text" id="tableName" name="tableName" value="<%= tableName %>" required>
+      <small>Например: Сотрудники, Документы, Студенты</small>
+    </div>
+
+    <div class="form-group">
+      <label for="tableDescription">Описание</label>
+      <textarea id="tableDescription" name="tableDescription" rows="2"><%= tableDescription %></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Колонки таблицы</label>
+      <div id="columnsContainer">
+        <% if (columns && columns.length > 0) { %>
+          <% columns.forEach(function(col, index) { %>
+            <div class="column-row" data-index="<%= index %>">
+              <div class="column-inputs">
+                <input type="text" name="columns[<%= index %>][name]" placeholder="Название колонки" value="<%= col.name || '' %>">
+                <select name="columns[<%= index %>][field_type]">
+                  <option value="text" <%= col.field_type === 'text' || !col.field_type ? 'selected' : '' ?>>Текст</option>
+                  <option value="number" <%= col.field_type === 'number' ? 'selected' : '' ?>>Число</option>
+                  <option value="date" <%= col.field_type === 'date' ? 'selected' : '' ?>>Дата</option>
+                  <option value="datetime" <%= col.field_type === 'datetime' ? 'selected' : '' ?>>Дата и время</option>
+                  <option value="email" <%= col.field_type === 'email' ? 'selected' : '' ?>>Email</option>
+                  <option value="url" <%= col.field_type === 'url' ? 'selected' : '' ?>>URL</option>
+                  <option value="phone" <%= col.field_type === 'phone' ? 'selected' : '' ?>>Телефон</option>
+                  <option value="textarea" <%= col.field_type === 'textarea' ? 'selected' : '' ?>>Текст (многострочный)</option>
+                  <option value="boolean" <%= col.field_type === 'boolean' ? 'selected' : '' ?>>Галочка</option>
+                  <option value="file" <%= col.field_type === 'file' ? 'selected' : '' ?>>Файл</option>
+                </select>
+                <label class="checkbox-label">
+                  <input type="checkbox" name="columns[<%= index %>][is_required]" <%= col.is_required ? 'checked' : '' %>>
+                  Обязательное
+                </label>
+              </div>
+              <button type="button" class="btn btn-danger btn-sm remove-column" data-index="<%= index %>">×</button>
+            </div>
+          <% }); %>
+        <% } else { %>
+          <div class="column-row" data-index="0">
+            <div class="column-inputs">
+              <input type="text" name="columns[0][name]" placeholder="Название колонки">
+              <select name="columns[0][field_type]">
+                <option value="text">Текст</option>
+                <option value="number">Число</option>
+                <option value="date">Дата</option>
+                <option value="datetime">Дата и время</option>
+                <option value="email">Email</option>
+                <option value="url">URL</option>
+                <option value="phone">Телефон</option>
+                <option value="textarea">Текст (многострочный)</option>
+                <option value="boolean">Галочка</option>
+                <option value="file">Файл</option>
+              </select>
+              <label class="checkbox-label">
+                <input type="checkbox" name="columns[0][is_required]">
+                Обязательное
+              </label>
+            </div>
+            <button type="button" class="btn btn-danger btn-sm remove-column" data-index="0">×</button>
+          </div>
+        <% } %>
+      </div>
+      <button type="button" id="addColumnBtn" class="btn btn-secondary" style="margin-top: 1rem;">+ Добавить колонку</button>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Создать таблицу</button>
+      <a href="/constructor/<%= project.id %>/tables" class="btn btn-secondary">Отмена</a>
+    </div>
+  </form>
+</div>
+
+<script>
+let columnCount = <%= (columns && columns.length) || 0 %>;
+
+document.getElementById('addColumnBtn').addEventListener('click', function() {
+  const container = document.getElementById('columnsContainer');
+  const index = columnCount++;
+  
+  const columnHtml = `
+    <div class="column-row" data-index="${index}">
+      <div class="column-inputs">
+        <input type="text" name="columns[${index}][name]" placeholder="Название колонки">
+        <select name="columns[${index}][field_type]">
+          <option value="text">Текст</option>
+          <option value="number">Число</option>
+          <option value="date">Дата</option>
+          <option value="datetime">Дата и время</option>
+          <option value="email">Email</option>
+          <option value="url">URL</option>
+          <option value="phone">Телефон</option>
+          <option value="textarea">Текст (многострочный)</option>
+          <option value="boolean">Галочка</option>
+          <option value="file">Файл</option>
+        </select>
+        <label class="checkbox-label">
+          <input type="checkbox" name="columns[${index}][is_required]">
+          Обязательное
+        </label>
+      </div>
+      <button type="button" class="btn btn-danger btn-sm remove-column" data-index="${index}">×</button>
+    </div>
+  `;
+  
+  container.insertAdjacentHTML('beforeend', columnHtml);
+});
+
+document.addEventListener('click', function(e) {
+  if (e.target.classList.contains('remove-column')) {
+    const row = e.target.closest('.column-row');
+    if (row) {
+      row.remove();
+    }
+  }
+});
+</script>

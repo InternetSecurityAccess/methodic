@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | Конструктор</title>
+  <link rel="stylesheet" href="/css/admin.css">
+  <style>
+    .constructor-header {
+      background: #2c3e50;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .constructor-header h1 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+    .constructor-header nav a {
+      color: #ecf0f1;
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-weight: 500;
+    }
+    .constructor-header nav a:hover {
+      color: #3498db;
+    }
+    .constructor-container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    .btn-back {
+      display: inline-block;
+      margin-bottom: 1rem;
+      padding: 0.5rem 1rem;
+      background: #95a5a6;
+      color: white;
+      text-decoration: none;
+      border-radius: 4px;
+      font-size: 0.9rem;
+    }
+    .btn-back:hover {
+      background: #7f8c8d;
+    }
+    .breadcrumb {
+      margin-bottom: 1.5rem;
+      padding: 0.75rem 1rem;
+      background: #f8f9fa;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      color: #666;
+    }
+    .breadcrumb a {
+      color: #3498db;
+      text-decoration: none;
+    }
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header class="constructor-header">
+    <h1>🔧 Конструктор таблиц</h1>
+    <nav>
+      <a href="/constructor">Проекты</a>
+      <a href="/admin">Админка</a>
+      <a href="/">Публичная</a>
+    </nav>
+  </header>
+
+  <div class="constructor-container">
+    <%- content %>
+  </div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<div class="constructor-page">
+  <div class="breadcrumb">
+    <a href="/constructor">Проекты</a> / 
+    <a href="/constructor/<%= project.id %>/tables"><%= project.name %></a> / 
+    <strong><%= table.name %></strong>
+  </div>
+
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+    <h2><%= table.name %></h2>
+    <div>
+      <a href="/constructor/<%= project.id %>/table/<%= table.name %>/export" class="btn btn-secondary">📥 Экспорт CSV</a>
+      <a href="/constructor/<%= project.id %>/table/<%= table.name %>/new" class="btn btn-primary">+ Добавить запись</a>
+    </div>
+  </div>
+
+  <% if (table.description) { %>
+    <p style="color: #666; margin-bottom: 1.5rem;"><%= table.description %></p>
+  <% } %>
+
+  <!-- Фильтры -->
+  <div class="filters-panel" style="background: #f8f9fa; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
+    <h4 style="margin: 0 0 0.75rem 0;">Фильтры</h4>
+    <form action="/constructor/<%= project.id %>/table/<%= table.name %>" method="get" class="filters-form">
+      <div class="filters-grid">
+        <% columns.forEach(function(col) { %>
+          <div class="filter-item">
+            <label><%= col.name %></label>
+            <input type="text" name="filter_<%= col.name %>" value="<%= filters[col.name] || '' %>" placeholder="Поиск...">
+          </div>
+        <% }); %>
+      </div>
+      <div class="filter-actions">
+        <input type="text" name="search" value="<%= searchText %>" placeholder="Глобальный поиск...">
+        <button type="submit" class="btn btn-primary btn-sm">Применить</button>
+        <a href="/constructor/<%= project.id %>/table/<%= table.name %>" class="btn btn-secondary btn-sm">Сбросить</a>
+      </div>
+    </form>
+  </div>
+
+  <!-- Данные -->
+  <% if (rows.length === 0) { %>
+    <div class="empty-state">
+      <p>Записей не найдено</p>
+      <a href="/constructor/<%= project.id %>/table/<%= table.name %>/new" class="btn btn-primary">Создать первую запись</a>
+    </div>
+  <% } else { %>
+    <div class="table-responsive">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th style="width: 50px;">ID</th>
+            <% columns.forEach(function(col) { %>
+              <th><%= col.name %></th>
+            <% }); %>
+            <th style="width: 150px;">Действия</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% rows.forEach(function(row) { %>
+            <tr>
+              <td><%= row.id %></td>
+              <% columns.forEach(function(col) { %>
+                <td>
+                  <% if (col.field_type === 'boolean') { %>
+                    <%= row[col.name] ? '✓' : '✗' %>
+                  <% } else { %>
+                    <%= row[col.name] || '-' %>
+                  <% } %>
+                </td>
+              <% }); %>
+              <td>
+                <a href="/constructor/<%= project.id %>/table/<%= table.name %>/<%= row.id %>/edit" class="btn btn-sm btn-primary">✏️</a>
+                <form action="/constructor/<%= project.id %>/table/<%= table.name %>/<%= row.id %>/delete" method="post" style="display: inline;" onsubmit="return confirm('Удалить запись?');">
+                  <button type="submit" class="btn btn-sm btn-danger">🗑️</button>
+                </form>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Пагинация -->
+    <% if (pagination.totalPages > 1) { %>
+      <div class="pagination" style="display: flex; justify-content: center; gap: 0.5rem; margin-top: 1.5rem; align-items: center;">
+        <span style="margin-right: 1rem;">Записей: <%= pagination.total %></span>
+        
+        <select name="limit" onchange="changeLimit(this.value)" style="padding: 0.5rem;">
+          <option value="25" <%= pagination.limit === 25 ? 'selected' : '' ?>>25</option>
+          <option value="50" <%= pagination.limit === 50 ? 'selected' : '' ?>>50</option>
+          <option value="100" <%= pagination.limit === 100 ? 'selected' : '' ?>>100</option>
+        </select>
+        
+        <% for (var i = 1; i <= pagination.totalPages; i++) { %>
+          <% if (i === 1 || i === pagination.totalPages || (i >= pagination.page - 2 && i <= pagination.page + 2)) { %>
+            <a href="?page=<%= i %>&limit=<%= pagination.limit %>" 
+               class="btn <%= i === pagination.page ? 'btn-primary' : 'btn-secondary' %> btn-sm" 
+               style="min-width: 40px; text-align: center;">
+              <%= i %>
+            </a>
+          <% } else if (i === pagination.page - 3 || i === pagination.page + 3) { %>
+            <span style="padding: 0.5rem;">...</span>
+          <% } %>
+        <% } %>
+      </div>
+    <% } %>
+  <% } %>
+</div>
+
+<script>
+function changeLimit(limit) {
+  var url = window.location.href.split('?')[0];
+  var params = new URLSearchParams(window.location.search);
+  params.set('limit', limit);
+  params.set('page', 1);
+  window.location.href = url + '?' + params.toString();
+}
+</script>

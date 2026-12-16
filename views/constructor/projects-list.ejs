@@ -1,0 +1,92 @@
+<div class="constructor-page">
+  <h2>Мои проекты</h2>
+
+  <% if (projects.length === 0) { %>
+    <div class="empty-state">
+      <p>У вас пока нет проектов. Создайте первый!</p>
+      <a href="/constructor/new" class="btn btn-primary">Создать проект</a>
+    </div>
+  <% } else { %>
+    <div class="projects-grid">
+      <% projects.forEach(function(project) { %>
+        <div class="project-card">
+          <h3><%= project.name %></h3>
+          <% if (project.description) { %>
+            <p class="project-desc"><%= project.description %></p>
+          <% } %>
+          <div class="project-meta">
+            <span class="badge">📊 <%= project.table_count %> таблиц</span>
+            <span class="badge">📅 <%= new Date(project.created_at).toLocaleDateString('ru-RU') %></span>
+          </div>
+          <div class="project-actions">
+            <a href="/constructor/<%= project.id %>/tables" class="btn btn-primary">Управление</a>
+            <form action="/constructor/<%= project.id %>/delete" method="post" style="display: inline;" onsubmit="return confirm('Удалить проект и все его данные?');">
+              <button type="submit" class="btn btn-danger">Удалить</button>
+            </form>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  <% } %>
+
+  <div style="margin-top: 2rem;">
+    <a href="/constructor/new" class="btn btn-primary">+ Создать новый проект</a>
+  </div>
+</div>
+
+<style>
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .project-card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 1.5rem;
+    transition: box-shadow 0.2s;
+  }
+  .project-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  .project-card h3 {
+    margin: 0 0 0.5rem 0;
+    color: #2c3e50;
+  }
+  .project-desc {
+    color: #666;
+    margin: 0.5rem 0;
+    font-size: 0.9rem;
+  }
+  .project-meta {
+    display: flex;
+    gap: 0.5rem;
+    margin: 1rem 0;
+    flex-wrap: wrap;
+  }
+  .project-actions {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .badge {
+    background: #ecf0f1;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    color: #666;
+  }
+  .empty-state {
+    text-align: center;
+    padding: 3rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+  }
+  .empty-state p {
+    color: #666;
+    margin-bottom: 1rem;
+  }
+</style>

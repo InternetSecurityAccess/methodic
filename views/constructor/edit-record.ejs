@@ -1,0 +1,53 @@
+<div class="constructor-page">
+  <div class="breadcrumb">
+    <a href="/constructor">Проекты</a> / 
+    <a href="/constructor/<%= project.id %>/tables"><%= project.name %></a> / 
+    <a href="/constructor/<%= project.id %>/table/<%= table.name %>"><%= table.name %></a> / 
+    <strong>Редактирование</strong>
+  </div>
+
+  <h2>Редактирование записи #<%= record.id %></h2>
+
+  <form action="/constructor/<%= project.id %>/table/<%= table.name %>/<%= record.id %>/edit" method="post" class="form-horizontal">
+    <% if (error) { %>
+      <div class="alert alert-error"><%= error %></div>
+    <% } %>
+
+    <% columns.forEach(function(col) { %>
+      <div class="form-group">
+        <label for="field_<%= col.name %>">
+          <%= col.name %>
+          <% if (col.is_required) { %> <span style="color: red;">*</span><% } %>
+        </label>
+
+        <% if (col.field_type === 'textarea') { %>
+          <textarea id="field_<%= col.name %>" name="<%= col.name %>" rows="3" <%= col.is_required ? 'required' : '' %>><%= record[col.name] || '' %></textarea>
+        <% } else if (col.field_type === 'boolean') { %>
+          <label class="checkbox-label">
+            <input type="checkbox" id="field_<%= col.name %>" name="<%= col.name %>" <%= record[col.name] ? 'checked' : '' %>>
+            Да
+          </label>
+        <% } else if (col.field_type === 'date') { %>
+          <input type="date" id="field_<%= col.name %>" name="<%= col.name %>" value="<%= record[col.name] || '' %>" <%= col.is_required ? 'required' : '' %>>
+        <% } else if (col.field_type === 'datetime') { %>
+          <input type="datetime-local" id="field_<%= col.name %>" name="<%= col.name %>" value="<%= record[col.name] || '' %>" <%= col.is_required ? 'required' : '' %>>
+        <% } else if (col.field_type === 'number') { %>
+          <input type="number" id="field_<%= col.name %>" name="<%= col.name %>" value="<%= record[col.name] || '' %>" <%= col.is_required ? 'required' : '' %>>
+        <% } else if (col.field_type === 'email') { %>
+          <input type="email" id="field_<%= col.name %>" name="<%= col.name %>" value="<%= record[col.name] || '' %>" <%= col.is_required ? 'required' : '' %>>
+        <% } else if (col.field_type === 'url') { %>
+          <input type="url" id="field_<%= col.name %>" name="<%= col.name %>" value="<%= record[col.name] || '' %>" <%= col.is_required ? 'required' : '' %>>
+        <% } else if (col.field_type === 'phone') { %>
+          <input type="tel" id="field_<%= col.name %>" name="<%= col.name %>" value="<%= record[col.name] || '' %>" <%= col.is_required ? 'required' : '' %> placeholder="+7 (___) ___-__-__">
+        <% } else { %>
+          <input type="text" id="field_<%= col.name %>" name="<%= col.name %>" value="<%= record[col.name] || '' %>" <%= col.is_required ? 'required' : '' %>>
+        <% } %>
+      </div>
+    <% }); %>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+      <a href="/constructor/<%= project.id %>/table/<%= table.name %>" class="btn btn-secondary">Отмена</a>
+    </div>
+  </form>
+</div>
