@@ -11,31 +11,46 @@
  * @returns {boolean}
  */
 function isPrivateIp(ip) {
-  if (ip === '::1') return true;
-  if (ip === '127.0.0.1') return true;
-  const octets = String(ip).split('.').map(Number);
-  if (octets.length !== 4 || octets.some((part) => !Number.isInteger(part) || part < 0 || part > 255)) {
-    return false;
+  ip = String(ip || '').trim();
+
+  // IPv6 loopback
+  if (ip === '::1' || ip === '0:0:0:0:0:0:0:1') return true;
+
+  // IPv4-mapped IPv6: ::ffff:192.168.x.x
+  const mapped = ip.replace(/^::ffff:/i, '');
+  if (mapped !== ip) ip = mapped;
+
+  // IPv4
+  const parts = ip.split('.');
+  if (parts.length === 4) {
+    const nums = parts.map(Number);
+    if (nums.every(n => Number.isInteger(n) && n >= 0 && n <= 255)) {
+      const [a, b] = nums;
+      return a === 10 ||
+        a === 127 ||
+        (a === 172 && b >= 16 && b <= 31) ||
+        (a === 192 && b === 168);
+    }
   }
-  const [first, second] = octets;
-  return first === 10 || first === 127 ||
-    (first === 172 && second >= 16 && second <= 31) ||
-    (first === 192 && second === 168);
+
+  return false;
 }
 
 /**
  * Middleware: разрешить доступ только с локальных IP.
+ * Внешние IP получают 404 (не раскрываем существование админки).
  * @param {import('express').Request} req
  * @param {import('express').Response} res
  * @param {import('express').NextFunction} next
  * @returns {void}
  */
 function requireLocal(req, res, next) {
-  const ip = String(req.socket?.remoteAddress || req.ip || '').replace(/^::ffff:/, '');
+  const ip = String(req.socket?.remoteAddress || req.ip || '').replace(/^::ffff:/i, '').trim();
   if (isPrivateIp(ip)) {
     return next();
   }
-  return res.status(403).send('Доступ разрешён только с локальных адресов');
+  console.log('[requireLocal] Блокировка доступа с IP:', ip);
+  return res.status(404).send('Страница не найдена');
 }
 
 /**
