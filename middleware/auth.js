@@ -6,6 +6,25 @@
  */
 
 /**
+ * Получить реальный IP клиента.
+ * Учитывает прокси (x-forwarded-for, x-real-ip).
+ * @param {import('express').Request} req
+ * @returns {string}
+ */
+function getClientIp(req) {
+  // Прокси-заголовки (первый в списке — реальный клиент)
+  const forwarded = (req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  if (forwarded && forwarded !== 'unknown') return forwarded;
+
+  const realIp = req.headers['x-real-ip'];
+  if (realIp) return String(realIp).trim();
+
+  // Прямое соединение
+  const addr = req.socket?.remoteAddress || req.ip || '';
+  return String(addr).replace(/^::ffff:/i, '').trim();
+}
+
+/**
  * Проверка: приватный ли IP-адрес.
  * @param {string} ip
  * @returns {boolean}
@@ -45,7 +64,7 @@ function isPrivateIp(ip) {
  * @returns {void}
  */
 function requireLocal(req, res, next) {
-  const ip = String(req.socket?.remoteAddress || req.ip || '').replace(/^::ffff:/i, '').trim();
+  const ip = getClientIp(req);
   if (isPrivateIp(ip)) {
     return next();
   }
