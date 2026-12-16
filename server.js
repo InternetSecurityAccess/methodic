@@ -96,8 +96,8 @@ app.get('/api/files/:id', getFileGroups);
 app.get('/export', exportCsv);
 
 // ---------- Маршруты админки ----------
-app.get('/admin/login', loginForm);
-app.post('/admin/login', login);
+app.get('/admin/login', requireLocal, loginForm);
+app.post('/admin/login', requireLocal, login);
 app.post('/admin/logout', requireAuth, requireLocal, logout);
 
 app.get('/admin', requireAuth, requireLocal, adminIndex);
