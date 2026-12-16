@@ -65,7 +65,9 @@ function isPrivateIp(ip) {
  */
 function requireLocal(req, res, next) {
   const ip = getClientIp(req);
-  if (isPrivateIp(ip)) {
+  const private = isPrivateIp(ip);
+  console.log('[requireLocal] IP:', ip, '-> private:', private);
+  if (private) {
     return next();
   }
   console.log('[requireLocal] Блокировка доступа с IP:', ip);
