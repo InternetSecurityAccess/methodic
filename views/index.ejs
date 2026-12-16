@@ -84,7 +84,10 @@
                 <% } %>
               </td>
               <% if (c.key === 'form') { %>
-                <td class="group-years"><%= group.yearCount %> <%= group.yearCount === 1 ? 'год' : (group.yearCount >= 2 && group.yearCount <= 4 ? 'года' : 'лет') %></td>
+                <td class="group-years">
+                  <span class="year-range"><%= group.yearRange %></span>
+                  <span class="year-count">(<%= group.yearCount %>)</span>
+                </td>
               <% } %>
             <% }) %>
           </tr>

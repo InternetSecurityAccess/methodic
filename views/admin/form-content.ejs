@@ -20,7 +20,7 @@
           <option value="">— Выберите специальность —</option>
           <% specialties.forEach(s => { %>
             <option value="<%= s.id %>" data-code="<%= s.code %>" data-name="<%= s.name %>" data-level="<%= s.level_name || '' %>" data-duration="<%= s.duration_name || '' %>" data-form="<%= s.form_name || '' %>"
-              <%= row.specialty_id == s.id ? 'selected' : '' %>><%= s.code %> — <%= s.name %></option>
+              <%= row.specialty_id == s.id ? 'selected' : '' %>><%= s.code %> — <%= s.name %> (уровень: <%= s.level_name || '—' %>, срок: <%= s.duration_name || '—' %>, форма: <%= s.form_name || '—' %>)</option>
           <% }) %>
         </select>
       </div>

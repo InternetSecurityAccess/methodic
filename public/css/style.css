@@ -107,21 +107,22 @@ table th:nth-child(9), table td:nth-child(9) { width: 7.5rem; text-align: center
 .specialty-group-row td { border-top: 2px solid #c8d5df; border-bottom-color: #c8d5df; vertical-align: middle; }
 .specialty-group-row:hover { background: #e0eaf2; }
 .specialty-group-row.is-expanded td { border-bottom-color: #9fb6c7; }
-.group-number { color: #647482; font-weight: bold; text-align: center !important; }
-.group-cell { font-weight: 600; }
-.file-count-badge { color: #526574; font-size: 0.85rem; }
+.group-number { color: #647482; font-weight: normal; text-align: center !important; }
+.group-cell { font-weight: normal; }
+.file-count-badge { color: #526574; font-size: 0.85rem; font-weight: normal; }
 .group-name { min-width: 16rem; }
-.group-toggle { display: flex; align-items: flex-start; gap: 0.45rem; width: 100%; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; font: inherit; font-weight: 700; cursor: pointer; }
+.group-toggle { display: flex; align-items: flex-start; gap: 0.45rem; width: 100%; padding: 0; border: 0; background: transparent; color: inherit; text-align: left; font: inherit; font-weight: normal; cursor: pointer; }
 .group-toggle:hover { color: #155a82; }
 .group-chevron { display: inline-block; flex: 0 0 1rem; color: #1a73a8; font-size: 1.35rem; line-height: 1; transform: rotate(0); transition: transform .15s ease; }
 .group-toggle[aria-expanded="true"] .group-chevron { transform: rotate(90deg); }
-.group-years { color: #526574; white-space: nowrap; font-size: 0.85rem; font-weight: 600; text-align: center; }
+.group-years { color: #526574; white-space: nowrap; font-size: 0.85rem; font-weight: normal; text-align: center; }
+.year-count { display: block; font-weight: normal; font-size: 0.75rem; color: #89949c; }
 .program-detail-row[hidden] { display: none; }
 .program-detail-row td { background: #fff; }
 .program-detail-row .detail-number { color: #89949c; text-align: center; }
-.program-detail-row .detail-cell { padding-left: 1.1rem; }
+.program-detail-row .detail-cell { padding-left: 1.1rem; font-weight: normal; }
 .detail-year { white-space: normal; }
-.detail-year strong { display: block; color: #1a5c8a; }
+.detail-year strong { display: block; color: #1a5c8a; font-weight: normal; }
 .detail-profile { display: block; margin-top: 0.2rem; color: #687783; font-size: 0.82rem; }
 .year-filter-cell { min-width: 6rem; }
 @media (max-width: 700px) {

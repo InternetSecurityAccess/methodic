@@ -4,12 +4,17 @@
     "ses_d84aa5975ffeAVl2wDNxguQWIH": {
       "worktreeId": null,
       "createdAt": "2026-12-15T20:12:20.507Z"
+    },
+    "ses_d80a7ecd8ffeM6nBDzyytC2R4K": {
+      "worktreeId": null,
+      "createdAt": "2026-12-16T14:53:28.240Z"
     }
   },
   "tabOrder": {
     "local": [
       "ses_d84ac482affeH08gHN5Rm3T0TX",
-      "ses_d84aa5975ffeAVl2wDNxguQWIH"
+      "ses_d84aa5975ffeAVl2wDNxguQWIH",
+      "ses_d80a7ecd8ffeM6nBDzyytC2R4K"
     ]
   }
 }

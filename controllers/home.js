@@ -152,10 +152,15 @@ function prepareIndexData(req) {
       totalOpop += safeParse(r.link_opop).length;
       totalDocs += documentCounts.get(r.id) || 0;
     });
+    const sortedYears = [...group.years].sort((a, b) => String(b).localeCompare(String(a), 'ru', { numeric: true }));
+    const yearMin = sortedYears[sortedYears.length - 1] || '';
+    const yearMax = sortedYears[0] || '';
+    const yearRange = yearMin && yearMax && yearMin !== yearMax ? yearMin + '–' + yearMax : (yearMin || '—');
     return {
       ...group,
-      years: [...group.years].sort((a, b) => String(b).localeCompare(String(a), 'ru', { numeric: true })),
+      years: sortedYears,
       yearCount: group.years.size,
+      yearRange,
       totalOpop,
       totalDocs,
     };
