@@ -17,8 +17,8 @@
     "ejs": "^7.0.2",
     "express": "^5.3.0",
     "express-session": "^1.19.0",
-    "express-session-file-store": "^1.0.2",
     "iconv-lite": "^0.7.3",
-    "multer": "^2.5.0"
+    "multer": "^2.5.0",
+    "session-file-store": "^1.5.0"
   }
 }

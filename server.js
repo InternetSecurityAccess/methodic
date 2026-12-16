@@ -9,8 +9,9 @@ require('dotenv').config();
 
 const express = require('express');
 const path = require('path');
+const fs = require('fs');
 const session = require('express-session');
-const FileStore = require('express-session-file-store')(session);
+const FileStore = require('session-file-store')(session);
 const config = require('./utils/config');
 const db = require('./database/db');
 const { prepareIndexData } = require('./controllers/home');
