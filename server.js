@@ -37,11 +37,15 @@ app.set('view cache', true);
 app.disable('x-powered-by');
 
 // ---------- Сессии ----------
+const sessionsDir = path.join(__dirname, 'sessions');
+fs.mkdirSync(sessionsDir, { recursive: true });
+
 app.use(session({
   secret: config.SESSION_SECRET,
   resave: false,
   saveUninitialized: false,
- // cookie: { httpOnly: true, sameSite: 'lax', secure: config.isProduction, maxAge: 86400000 },
+  store: new FileStore({ path: sessionsDir }),
+  cookie: { httpOnly: true, sameSite: 'lax', maxAge: 86400000 },
 }));
 
 // ---------- Middleware ----------
